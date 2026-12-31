@@ -9,7 +9,13 @@ const page=document.querySelector('#page');
 const link=(i)=>'<a href="#'+projects[i][0]+'">'+projects[i][1]+'</a>';
 const button=(text,action,active=false)=>'<button class="'+(active?'active':'')+'" data-action="'+action+'">'+text+'</button>';
 let timer,index,mode,choice,step,swap,running;
+const groups=[['AI 应用','ai',[0,1,2]],['硬件设计','hardware',[3,4]]];
+function sidebar(){
+ const items=groups.map(([title,slug,ids])=>`<div class="group"><a class="category" href="#work/${slug}">${title} ↗</a>${ids.map(i=>`<a href="#${projects[i][0]}" ${index===i?'aria-current="page"':''}><small>0${i+1}</small>${projects[i][1]}</a>`).join('')}</div>`).join('');
+ return `<aside><a class="all" href="#work">Catalogue</a>${items}</aside>`;
+}
 function render(){
+ document.querySelector('.mobile-index')?.remove();
  clearInterval(timer);running=false;choice=step=0;swap=false;
  const [id,tab]=location.hash.slice(1).split('/');
  index=projects.findIndex(p=>p[0]===id);mode=tab==='demo';
@@ -17,11 +23,19 @@ function render(){
  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+(index>=0?'work':id)));
  if(index>=0){
  const [key,name,type,desc,extra,hint,parts]=projects[index];
- page.innerHTML=`<div class="spread"><div><small>0${index+1} / 05　·　${type}</small><br><h2>${name}</h2><p>${desc}</p><p>${mode?hint:extra}</p><div class="tabs">${button('项目简介','info',!mode)}${button(parts?'看实拍 ▶':'试一试 ↗','demo',mode)}</div></div><div class="stage"></div></div>
+ document.querySelector('header').insertAdjacentHTML('beforeend',`<details class="mobile-index"><summary>☰ 项目</summary>${sidebar()}</details>`);
+ page.innerHTML=`<div class="project">${sidebar()}<div class="spread"><div><small>0${index+1} / 05　·　${type}</small><br><h2>${name}</h2><p>${desc}</p><p>${mode?hint:extra}</p><div class="tabs">${button('项目简介','info',!mode)}${button(parts?'看实拍 ▶':'试一试 ↗','demo',mode)}</div></div><div class="stage"></div></div></div>
  <footer><a href="#work">← 作品目录</a><a href="#${projects[(index+4)%5][0]}">上一项</a><a href="#${projects[(index+1)%5][0]}">下一项 →</a></footer>`;
+ document.querySelector('.mobile-index').onclick=e=>{if(e.target.closest('a'))e.currentTarget.open=false};
  stage();
  }else if(id==='work'){
- page.innerHTML=`<section><div><h2>Catalogue</h2>　作品目录</div><div class="index">${projects.map(([key,name,type],i)=>`<a href="#${key}"><img src="${key}.${i<3?'png':'jpg'}" alt=""><strong>0${i+1}　${name}</strong> <small>${type}</small></a>`).join('')}</div></section><footer><a href="#home">← 封面</a><a href="#chipnote">从第一项开始 →</a></footer>`;
+ const selected=groups.find(g=>g[1]===tab);
+ const ids=selected?selected[2]:groups.flatMap(g=>g[2]);
+ const filters=[['全部',''],...groups].map(([title,slug])=>`<a href="#work${slug?'/'+slug:''}" ${(selected?.[1]||'')===slug?'aria-current="page"':''}>${title}</a>`).join('');
+ page.innerHTML=`<section><div><h2>Catalogue</h2>　作品目录</div><div class="filters">${filters}</div><div class="index">${ids.map(i=>{
+ const [key,name,type]=projects[i];
+ return `<a href="#${key}"><img src="${key}.${i<3?'png':'jpg'}" alt=""><strong>0${i+1}　${name}</strong> <small>${type}</small></a>`;
+ }).join('')}</div></section><footer><a href="#home">← 封面</a><a href="#${projects[ids[0]][0]}">从第一项开始 →</a></footer>`;
  }else if(id==='about'||id==='contact'){
  page.innerHTML='<section class="note">'+(id==='about'?'<div><h2>About me</h2>　关于我</div><p>我是李桐，本科就读于广东工业大学自动化专业，目前在广东工业大学攻读控制科学与工程硕士学位。</p><p>我用 Altium Designer 画过电机驱动板、遥控器和主控板。最近也在做 AI 应用，灵感来自查芯片手册、剪演唱会视频和练歌时遇到的问题。</p>':'<div><h2>Thank you !</h2>　联系我</div><p>李桐 · Li Tong</p><p><a href="mailto:litong5228@163.com">litong5228@163.com ↗</a></p><p><a href="https://github.com/Lili-Little">GitHub / Lili-Little ↗</a></p>')+'</section><footer><a href="#home">← 封面</a><a href="#work">作品目录 →</a></footer>';
  }else page.innerHTML=document.querySelector('#cover').innerHTML+'<footer>'+projects.map((_,i)=>link(i)).join('')+'</footer>';
@@ -59,3 +73,12 @@ page.onclick=e=>{
 };
 window.onhashchange=render;render();
 
+
+document.addEventListener('click',e=>{
+ const menu=document.querySelector('.mobile-index[open]');
+ if(menu&&!menu.contains(e.target))menu.open=false;
+});
+document.addEventListener('keydown',e=>{
+ const menu=document.querySelector('.mobile-index[open]');
+ if(menu&&e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}
+});

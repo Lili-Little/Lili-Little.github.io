@@ -45,3 +45,27 @@ h2{margin:5px 0}.stage p{margin:5px 0}output{margin:8px 0}.track{margin:10px 0}
 .spread{gap:8px;line-height:1.52}.spread p{margin:4px 0}.tabs{margin:5px 0 9px}.stage img,video{max-height:27svh}.track{margin:5px 0}.track i{padding:7px 0}.stage{padding:10px}.stage button{padding:4px 7px}footer{margin-top:5px;padding:8px 0}
 }
 @media(max-width:380px){.index small{margin-left:auto;max-width:70px}.index strong{font-size:17px}}
+.filters{display:flex;gap:26px;margin:20px 0 0}
+.filters a[aria-current]{border-bottom:2px solid;border-radius:8%}
+.project{display:grid;grid-template-columns:18% 79%;gap:3%;align-items:center}
+aside{border-right:1px dashed #aaa89d;padding-right:12px}
+.all{font:bold 27px var(--pen);display:block;transform:rotate(-3deg)}
+.group{margin:26px 0 10px}
+.group a{display:flex;align-items:center;gap:10px;padding:6px;font-size:15px}
+.group .category{font-size:13px;color:#62625c;letter-spacing:1px}
+.group a[aria-current]{background:#e5edfb;border-radius:9px 3px 12px 4px;font-weight:bold;transform:rotate(-1deg)}
+.project h2{font-size:clamp(28px,3.3vw,44px)}
+.project .spread{grid-template-columns:38% 58%}
+.mobile-index{display:none}
+@media(max-width:960px){
+.project{display:block}.project>aside,header:has(.mobile-index) nav>a:first-child{display:none}
+.mobile-index{display:block;order:1;position:relative;margin-left:auto}
+.mobile-index summary{cursor:pointer;list-style:none;color:var(--blue)}
+.mobile-index aside{position:absolute;top:115%;right:-10px;width:210px;padding:16px;background:#fdfcf7;box-shadow:4px 5px #2222;border:1px solid #333;z-index:5}
+.mobile-index .group{margin:12px 0 0}
+header:has(.mobile-index) nav{order:2}
+}
+@media(max-width:760px){.filters{margin:10px 0;gap:18px}.index{min-height:49svh;align-content:start}.project h2{font-size:30px}}
+@media(max-height:680px) and (min-width:1101px){.group{margin:8px 0}.group a{padding:3px}}
+
+@media(min-width:961px) and (max-width:1150px){.group a{font-size:14px;gap:6px}.project{font-size:14px}.tabs button{padding:6px 9px}}
