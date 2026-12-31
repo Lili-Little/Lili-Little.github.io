@@ -287,3 +287,10 @@ body,body:has(.gallery){background:#fffdf6;color:#292721;--blue:#305ea0}
 @keyframes walkIn{from{transform:translate(17%,9%) scale(.44);clip-path:inset(0)}to{transform:none;clip-path:inset(0 0 39% 0)}}
 }
 @media(max-width:760px){.monitor .zoomMovie{top:-29px;font-size:12px;line-height:21px}}
+.worktop #yes svg{animation:none}
+.meter,.singing .ledFace{display:none}
+.singing .meter{display:inline}
+@media(prefers-reduced-motion:no-preference){
+.meter rect{transform-box:fill-box;transform-origin:center;animation:level .58s ease-in-out infinite alternate}
+@keyframes level{from{transform:scaleY(.35)}to{transform:scaleY(1.48)}}
+}

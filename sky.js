@@ -1,19 +1,22 @@
 const ink='#292721',paper='#fffdf6',red='#ea503b',blue='#4379b4',gold='#ffcc52';
 const melody=`<g class="melody" stroke="none" aria-hidden="true"><text x="145" y="58">♪</text><text x="150" y="37">♫</text><text x="129" y="23">♪</text></g>`;
-function kitten(){
- return `<g stroke="${ink}" stroke-width="2.7">
- <path d="M32 95Q33 2 88 3T145 99M39 98Q40 9 88 10T139 97" />
- <path fill="${paper}" d="M49 93Q38 80 48 59L43 26 72 43Q90 38 105 42L128 24 125 60Q145 100 92 107Z"/>
- <path fill="${gold}" stroke="none" d="M46 30L70 45Q57 61 49 58ZM106 44L126 28 123 60Z"/>
- <path d="M61 67q7 8 13-2m22-1q8 6 13-4M53 75l-20-3m18 9-23 3m93-13 21-7m-21 14 21-1"/>
- <path d="M83 68h6l-3 3Z" fill="${ink}"/><ellipse cx="87" cy="81" rx="6" ry="8" fill="${red}"/>
- <path fill="${gold}" d="M25 96Q79 101 150 92l-14 50Q95 153 43 144Z"/>
- <path d="M31 108q53 5 114-5m-108 25q54 4 102-4M50 107l12 38m15-35 4 36m23-38-2 38m27-40-9 38" stroke-width="1.8"/>
- <path fill="${paper}" d="M53 99q7-19 18 0c0 12-15 12-18 0m52-2q7-18 18-1c0 12-16 13-18 1"/>
+function hummiDevice(hanging=false){
+ const bars=[6,12,18,9,21,13,7,17,10].map((h,i)=>`<rect x="${47+i*7}" y="${75-h/2}" width="4" height="${h}" style="animation-delay:-${i*.19}s"/>`).join('');
+ return `<g stroke="${ink}" stroke-width="2.8">
+ ${hanging?'<path d="M54 44Q53 4 87 3T124 43" stroke-width="5"/>':''}
+ <path fill="${ink}" d="M36 131v12h18l3-11m56 0 2 11h18l1-13"/>
+ <path fill="${gold}" d="M34 35l94-4q29-1 30 24l2 55q0 22-25 25l-89-3Z"/>
+ <path fill="${paper}" d="M20 54q0-19 18-19l84 1q21 0 21 19l-1 61q0 20-20 19l-83-2q-20 0-20-19Z"/>
+ <path fill="#1e333c" d="M31 57q1-10 11-10l78 1q11 0 10 12v28q0 9-10 10l-78-1q-12 0-11-11Z"/>
+ <g class="ledFace" fill="#a6f3da" stroke="none"><rect x="55" y="62" width="7" height="14" rx="2"/><rect x="97" y="62" width="7" height="14" rx="2"/><path d="M71 77v4h4v4h10v-4h4v-4" fill="none" stroke="#a6f3da" stroke-width="4"/></g>
+ <g class="meter" stroke="none" fill="#a6f3da">${bars}</g>
+ <path d="M37 111h28m-28 6h28m-28 6h28" stroke-width="2.5"/>
+ <circle cx="117" cy="116" r="11" fill="${gold}"/><path d="M118 113l4-5"/>
+ <circle cx="87" cy="116" r="3" fill="${red}" stroke-width="1.5"/>
  </g>${melody}`;
 }
 function garment(i,name){
- if(i===2)return kitten();
+ if(i===2)return hummiDevice(true);
  const shape=[
  `<path fill="${blue}" d="M66 25Q38 23 10 55l21 26 13-11-9 70q55 6 109-2l-7-71 13 12 21-27-57-28Z"/><path fill="${paper}" d="M65 24Q89 35 113 23L105 53 89 41 69 54Z"/>`,
  `<path fill="${paper}" d="M42 26l95-2 10 113-47 6-9-28-7 30-46-4Z"/><path fill="${red}" d="M41 25l96-1 2 14-98 1ZM38 130l47 3-1 12-46-4zm60 2 48-7 1 12-47 6z"/><path d="M90 38q-21-3-11 10l11-10 12 9q9-12-12-9l-6 19m6-19 6 17"/>`,

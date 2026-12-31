@@ -79,18 +79,18 @@ function desk(){
  room.classList.add('studio');
  room.innerHTML=`<div class="night"><div class="worktop">${evening()}
  <div class="monitor"><div class="idle"><b>♪ hummi</b><br>分句练唱 · 00:40</div></div>
- <button id="yes" aria-label="点击 hummi 播放练唱演示"><svg viewBox="0 0 180 153" aria-hidden="true">${kitten()}</svg><span>点击 hummi ▶</span></button>
+ <button id="yes" aria-label="点击 hummi 播放练唱演示"><svg viewBox="0 0 180 153" aria-hidden="true">${hummiDevice()}</svg><span>点击 hummi ▶</span></button>
  <div class="greeting">来跟我一起唱歌吧～</div>
- </div><div class="felt"><div><b>项目简介</b>hummi 是陪你练歌的小猫。你决定哪句自己唱，哪句需要它加入。</div><div><b>我的工作</b>我用 MiniCPM-o 把练唱要求转成分句计划，让主唱和猫咪按句换人。</div><div><b>实现效果</b>先独唱两句，再一起唱。中途暂停，回来确认后就能接着练。</div></div></div>
+ </div><div class="felt"><div><b>项目简介</b>hummi 是带小屏幕的桌面练唱伙伴。你决定哪句自己唱，哪句需要它加入。</div><div><b>我的工作</b>我用 MiniCPM-o 把练唱要求转成分句计划，让主唱和 hummi 按句换人。</div><div><b>实现效果</b>先独唱两句，再一起唱。中途暂停，回来确认后就能接着练。</div></div></div>
  <div class="row"><strong>hummi</strong><a href="#hummi/info">项目简介 ↗</a><a href="#hummi/demo">试试分句 ↗</a></div>`;
- const cat=room.querySelector('#yes'),monitor=room.querySelector('.monitor');
- cat.onclick=()=>{
+ const device=room.querySelector('#yes'),monitor=room.querySelector('.monitor');
+ device.onclick=()=>{
   const current=monitor.querySelector('video');
   if(current){if(current.paused)current.play().catch(()=>{});else current.pause();return}
   monitor.innerHTML='<video controls playsinline aria-label="hummi 分句练唱预录演示" src="practice.mp4"></video><button class="zoomMovie">放大 ↗</button><button class="closeMovie" aria-label="收起视频">×</button>';
   const video=monitor.querySelector('video');
-  const label=t=>{cat.querySelector('span').textContent=t;cat.setAttribute('aria-label',t)};
-  video.onplay=()=>label('暂停演示 Ⅱ');video.onpause=()=>label('继续播放 ▶');video.onended=()=>label('重新播放 ↻');
+  const label=t=>{device.querySelector('span').textContent=t;device.setAttribute('aria-label',t)};
+  video.onplaying=()=>device.classList.add("singing");video.addEventListener("pause",()=>device.classList.remove("singing"));video.onplay=()=>label('暂停演示 Ⅱ');video.onpause=()=>label('继续播放 ▶');video.onended=()=>label('重新播放 ↻');
   const zoom=monitor.querySelector('.zoomMovie');
   zoom.onclick=()=>{
    const big=monitor.classList.toggle('large');

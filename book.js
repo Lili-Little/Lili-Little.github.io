@@ -1,7 +1,7 @@
 const projects=[
 ['chipnote','ChipNote','电路设计助手','查手册时，我想把参数出处和计算过程放在一起。ChipNote 支持 PDF 选段问答、原文定位和方案保存。','我把 I²C 上拉校验和 LDO 热估算做成可重复调用的工具。模型提取参数，本地程序负责复核。','换一个负载电流，看看稳压器要消耗多少功率。'],
 ['livecut','LiveCut','演唱会初剪','几十段演唱会素材，怎么剪成一分钟？LiveCut 先按开场、演唱、互动等段落排出初剪，再让人逐段替换。','素材导入后可在本地排队分析。远景或多人镜头追踪不准时，可以手动点选、复查和撤销。','选一种剪辑偏好，再播放时间线，看看 60 秒如何分配。'],
-['hummi','hummi','分句练唱','练新歌时，有些句子想自己试，有些想先听示范。hummi 让一只像素小猫陪你逐句练唱。','开发版用 MiniCPM-o 把自然语言转成分句安排。离线试用版使用预设分工和模拟主唱。','选好分工，逐句切换。试试唱到一半临时换人。'],
+['hummi','hummi','分句练唱','练新歌时，有些句子想自己试，有些想先听示范。桌面伙伴 hummi 可以逐句陪练。这里展示的是设备概念设计，录屏演示的是软件原型。','开发版用 MiniCPM-o 把自然语言转成分句安排。离线试用版使用预设分工和模拟主唱。','选好分工，逐句切换。试试唱到一半临时换人。'],
 ['boat','全地形气垫船','无线遥控与驱动','船底充气形成气垫，后方螺旋桨提供推力，舵机控制方向。我独立负责遥控器和主控板的设计、调试与测试。','遥控器通过 UART 与 KT6368A 通信。初版有刷电机存在电刷磨损和电磁干扰，后续改用无刷驱动。','实验室实拍 · 观察船体推进与转向。',[['remote.png','遥控器'],['v1.png','主控 1.0'],['v2.png','主控 2.0']]],
 ['knee','智能护膝','羽毛球运动监测','BL618 接收姿态传感器数据，通过 BLE 连接微信小程序。系统演示了高远球、平球、杀球识别和异常姿态提醒。','我参与了传感器接口、数据处理、蓝牙传输与小程序联调。蜂鸣器用于现场提醒，运动结束后可查看报告。','设备联调实拍 · 观察传感器姿态变化和屏幕反馈。',[['bl618.jpg','BL618'],['sensor.png','佩戴装置']]]
 ];
@@ -55,8 +55,8 @@ function stage(){
  const tick=()=>{const n=lengths.findIndex((_,i)=>step<lengths.slice(0,i+1).reduce((a,b)=>a+b));box.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i===n));box.querySelector('#now').textContent=step+' / 60 s　'+(labels[n]||'完成')};
  tick();if(running)timer=setInterval(()=>{step++;tick();if(step===60){clearInterval(timer);running=false;stage()}},100);
  }else{
- const roles=['我','猫咪','合唱'],r=[[0,0,2,2],[1,0,1,0]][choice];
- box.innerHTML=`<small>分工模拟 · 无声</small><p>${options(['先独唱再合唱','轮流示范'])}</p><div class="track">${r.map((v,i)=>'<i class="'+(step===i?'on':'')+'">'+roles[step===i&&swap?(v+1)%3:v]+'</i>').join('')}</div><p>第 ${step+1} 句 · ${['自己唱','听猫咪示范','一起唱'][swap?(r[step]+1)%3:r[step]]}</p>${button('换人','swap')}${button(step===3?'重新开始':'下一句 →','next')}`;
+ const roles=['我','hummi','合唱'],r=[[0,0,2,2],[1,0,1,0]][choice];
+ box.innerHTML=`<small>分工模拟 · 无声</small><p>${options(['先独唱再合唱','轮流示范'])}</p><div class="track">${r.map((v,i)=>'<i class="'+(step===i?'on':'')+'">'+roles[step===i&&swap?(v+1)%3:v]+'</i>').join('')}</div><p>第 ${step+1} 句 · ${['自己唱','听 hummi 示范','一起唱'][swap?(r[step]+1)%3:r[step]]}</p>${button('换人','swap')}${button(step===3?'重新开始':'下一句 →','next')}`;
  }
 }
 page.onclick=e=>{
