@@ -221,3 +221,69 @@ body,body:has(.gallery){background:#fffdf6;color:#292721;--blue:#305ea0}
 @media(min-width:761px) and (max-aspect-ratio:4/3){.walk{height:105%;top:16%;left:19%}}
 @media(max-width:760px){.walk{left:31%}}
 @media(max-height:680px){.room .drawing,.desk .drawing{max-height:none}}
+.audition{align-content:center;gap:10px}
+.meeting{height:min(62svh,48vw);position:relative;background:#e5e3db;border-radius:5px;isolation:isolate;overflow:hidden}
+.meeting .walk{left:50%;top:4%;height:102%;translate:-50% 0;clip-path:inset(0 0 39% 0);z-index:0}
+.judges{position:absolute;bottom:0;left:0;width:100%;height:36%;z-index:1}
+.bubbles{position:absolute;inset:4% 3% 35%;display:grid;grid-template-columns:36% 36%;justify-content:space-between;grid-template-rows:repeat(3,1fr);align-items:center;gap:3px}
+.bubbles p{margin:0;padding:.52em .9em;position:relative;background:#faf8ef;border:2px solid #33302a;border-radius:19px 27px 16px 25px;line-height:1.48;font-size:clamp(14px,1.18vw,18px)}
+.bubbles p:after{content:"";position:absolute;width:13px;height:13px;top:46%;right:-9px;background:inherit;border:solid #33302a;border-width:2px 2px 0 0;transform:rotate(37deg) skew(10deg)}
+.bubbles p:nth-child(even):after{left:-9px;right:auto;transform:rotate(217deg) skew(10deg)}
+@media(prefers-reduced-motion:no-preference){.bubbles p{animation:arrive .32s both}}
+.night{display:grid;grid-template-columns:70% 30%;background:#465565;border-radius:6px;overflow:hidden}
+.worktop{position:relative;align-self:center;aspect-ratio:660/550;container-type:inline-size}
+.evening{position:absolute;inset:0;height:100%;width:100%;overflow:hidden}
+.monitor{position:absolute;top:21%;left:45%;width:53%;aspect-ratio:16/9;background:#1b2735;border:6px solid #a5b7b3;outline:2px solid #151f2b;box-shadow:0 5px #617779;border-radius:5px;display:grid;place-items:center;box-sizing:content-box}
+.monitor video{height:100%;width:100%;max-height:none;position:absolute;inset:0;background:black}
+.monitor .closeMovie{z-index:2;top:-32px;right:-6px;padding:0 8px;font:21px/1.2 sans-serif}
+.idle{text-align:center;color:#f3d387;font:3cqw var(--pen)}
+.idle b{font-size:6cqw;color:white}
+.worktop #yes{position:absolute;width:32%;bottom:11%;left:17%;padding:0;border:0;color:#201c1b}
+#yes svg{display:block;transform-origin:50% 100%}
+@media(prefers-reduced-motion:no-preference){#yes svg{animation:sway 3.5s infinite ease-in-out}}
+#yes span{display:inline-block;padding:2px 8px;background:#fff6cd;border:1.5px solid #262423;border-radius:12px;color:#302820;font:bold max(12px,2.5cqw)/1.6 var(--pen)}
+#yes:hover span{background:#ffca51}
+.greeting{position:absolute;top:35%;left:13%;transform:rotate(-4deg);background:#fffdf2;border-radius:20px 18px 20px 2px;padding:1% 2%;color:#222;font:bold max(12px,2.8cqw)/1.5 KaiTi,sans-serif;border:2px solid}
+.felt{background:#45504e;border:7px solid #ad916f;margin:6% 5%;padding:7% 6%;display:grid;gap:15px;align-content:space-evenly}
+.felt div{background:#ffe7a6;box-shadow:2px 3px #25261f55;padding:10px 12px;line-height:1.45;font-size:clamp(13px,1.03vw,16px);position:relative;transform:rotate(-2deg)}
+.felt div:nth-child(2){background:#cee3d9;transform:rotate(2deg)}
+.felt div:last-child{background:#f6d1bd}
+.felt div:before{content:"";position:absolute;left:47%;top:-5px;background:#b54435;border-radius:50%;width:10px;height:10px;border:1px solid #4a3431}
+.felt b{display:block;font:bold 18px/1.5 var(--pen)}
+@media(max-width:960px){
+.night{width:min(100%,116svh);margin:auto;grid-template-columns:67% 33%}
+.bubbles p{line-height:1.28;font-size:13px}
+.meeting{height:60svh}
+}
+@media(max-width:760px){
+.meeting{height:65svh}
+.meeting .walk{height:40%;top:0}
+.judges{height:19%}
+.bubbles{inset:25% 3% 18%;grid-template-columns:48% 48%;background:#e5e3db}
+.bubbles p{font-size:clamp(12px,3.2vw,15px);padding:5px 6px;border-width:1px;border-radius:10px}
+.bubbles p:after{width:6px;height:6px;right:-4px;border-width:1px 1px 0 0}
+.bubbles p:nth-child(even):after{left:-4px}
+.night{display:block;width:min(100%,60svh)}
+.worktop{width:100%}
+.felt{margin:0;padding:9px 5px;grid-template-columns:repeat(3,1fr);gap:5px;border-width:4px}
+.felt div{font-size:12px;padding:6px 4px;line-height:1.33}
+.felt b{font-size:14px}
+.monitor{border-width:3px;width:52%}
+.monitor .closeMovie{top:-30px}
+.greeting{left:6%;top:34%;font-size:11px}
+#yes span{font-size:11px;padding:1px 4px}
+}
+@media(max-width:760px) and (max-height:720px){
+.night{width:min(100%,51svh)}.studio .row{height:25px}.felt div{line-height:1.2}
+.bubbles{inset:21% 2% 15%}.meeting .walk{height:35%}.judges{height:15%}
+}
+.zoomMovie{position:absolute;top:-32px;right:34px;background:#fffdf6;font-size:13px;line-height:23px;padding:0 7px}
+.monitor.large{inset:50% auto auto 50%;width:min(92vw,124svh);transform:translate(-50%,-50%);position:fixed;z-index:15;box-shadow:0 0 0 150vmax #10161feb}
+.worktop:has(.large){container-type:normal}
+.night:has(.large){overflow:visible}
+.studio:has(.large){animation:none}
+@media(prefers-reduced-motion:no-preference){
+.meeting .walk{animation:walkIn 2s ease-out both}
+@keyframes walkIn{from{transform:translate(17%,9%) scale(.44);clip-path:inset(0)}to{transform:none;clip-path:inset(0 0 39% 0)}}
+}
+@media(max-width:760px){.monitor .zoomMovie{top:-29px;font-size:12px;line-height:21px}}
