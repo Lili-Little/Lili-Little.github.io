@@ -70,7 +70,7 @@ header:has(.mobile-index) nav{order:2}
 
 @media(min-width:961px) and (max-width:1150px){.group a{font-size:14px;gap:6px}.project{font-size:14px}.tabs button{padding:6px 9px}}
 body:has(.gallery){background:linear-gradient(#b5ddf5 0%,#d3ecf9 44%,#fffdf3 98%);min-height:100svh;isolation:isolate}
-body:has(.gallery):before{content:"";position:fixed;inset:0;z-index:-1;background:url("clouds.svg") center/100% 100% no-repeat;pointer-events:none}
+body:has(.gallery):before{content:"";position:fixed;inset:0;z-index:-1;background:url("wash.png") center/cover no-repeat;pointer-events:none}
 .gallery{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:76svh}
 .gallery-title{display:flex;width:100%;align-items:center;justify-content:space-between}
 .gallery .filters{margin:0}
@@ -83,7 +83,7 @@ body:has(.gallery):before{content:"";position:fixed;inset:0;z-index:-1;backgroun
 .canvas:before,.canvas:after{content:"";width:5%;height:17%;background:linear-gradient(#dfaa64 46%,#564232 47% 53%,#f3c885 54%);position:absolute;top:-10%;left:13%;border:1px solid #615442;border-radius:2px;transform:rotate(-6deg)}
 .canvas:after{left:81%;transform:rotate(7deg)}
 .canvas i{position:absolute;inset:4%;border:1px dashed #bcaf954f}
-.canvas svg{display:block;width:95%;margin:auto auto 6%}
+.canvas>svg{display:block;width:95%;margin:auto auto 6%}
 .gallery .index strong,.gallery .index small{display:block;margin:0;white-space:nowrap;max-width:none}
 .gallery .index strong{font-size:1.95cqw}
 .gallery .index small{font-size:1.04cqw;margin-top:5%;color:#55636b}
@@ -98,8 +98,17 @@ body:has(.gallery):before{content:"";position:fixed;inset:0;z-index:-1;backgroun
 .gallery .index strong{font-size:3.5cqw}
 .gallery .index small{font-size:2.15cqw}
 .gallery .line+.line{margin-top:-2%}
-body:has(.gallery):before{background-size:165% 100%}
+body:has(.gallery):before{background-size:cover}
 }
 @media(prefers-reduced-motion:reduce){.canvas,.legs{animation:none}}
 .gallery .index small{font-size:1.15cqw}
 @media(max-width:760px){.gallery .index small{font-size:2.43cqw;letter-spacing:-.3px}.gallery .index strong{font-size:3.84cqw}}
+
+.gallery .wire{z-index:2;pointer-events:none}
+.gallery .canvas{background:linear-gradient(105deg,#fffcf7b0,#f8efd599),url(wash.png) left bottom/320% auto;border:1px solid #998b7655;border-radius:1px;box-shadow:1px 2px 2px #47341e29,4px 12px 16px #413b3129}
+.canvas i{border:0}
+.gallery .canvas:before,.gallery .canvas:after{background:linear-gradient(#0000 46%,#645746 47% 51%,#0000 54%),linear-gradient(90deg,#a37548,#f2d8ab 32%,#c89563 76%,#986f46);border:1px solid #81654885;box-shadow:1px 2px 3px #41281144;width:4%}
+.gallery .index strong{font:italic 1.87cqw Georgia,KaiTi,serif}
+.gallery .index small{color:#615746}
+.gallery a:is(:hover,:focus-visible) .canvas{background:#fff9eb;outline:1px solid #786345}
+@media(max-width:760px){.gallery .index strong{font-size:3.65cqw}}
