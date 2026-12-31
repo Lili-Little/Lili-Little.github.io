@@ -146,3 +146,63 @@ body:has(.gallery):before{background: url(wash.png) center/cover}
 .melody text:nth-child(3){animation-delay:-2s;fill:#ad3827}
 @keyframes sing{0%{opacity:0;transform:translate(-20px,17px)}22%,66%{opacity:1}100%{opacity:0;transform:translate(15px,-42px)}}
 @media(prefers-reduced-motion:reduce){.melody text{animation:none}}
+.gallery .index a:not([href="#hummi"]) .canvas:before,.gallery .index .canvas:after{display:none}
+.print{font:bold 20px "Ink Free",KaiTi,serif;paint-order:stroke;stroke:currentColor;stroke-width:.15px}
+.print.cue{font-size:15px}
+.gallery .girl{transform:none;top:13%}
+.girl .candidate{width:61%;margin:auto}
+.gallery .girl:hover{transform:translateY(-3%)}
+.gallery .index a:hover .print{text-decoration:underline}
+.project .spread.studio{display:flex;flex-direction:column;justify-content:center;gap:12px;align-items:stretch}
+.desk,.room{position:relative;overflow:hidden;isolation:isolate;border-radius:6px;background:center/cover url(desk.png)}
+.desk{width:100%;aspect-ratio:16/9;max-height:62svh}
+.invite,.speech{background:#fffcf2f7;color:#402d20;box-shadow:2px 5px 18px #61371129;border:1px solid #7e6953}
+.invite{position:absolute;top:12%;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:22px;white-space:nowrap}
+.invite button{margin-left:16px;background:#296157;border-color:#296157}
+.invite:after{content:"";position:absolute;bottom:-10px;left:46%;width:18px;height:18px;transform:rotate(45deg);background:#fffcf2;border:solid #7e6953;border-width:0 1px 1px 0}
+.singer{position:absolute;bottom:14%;left:30%;width:40%;filter:drop-shadow(2px 6px 3px #67341547);animation:sway 3s ease-in-out infinite;transform-origin:center bottom}
+.desk video{max-height:none;height:100%;background:#151515}
+.closeMovie{position:absolute;top:8px;right:8px;background:#fffcf2;color:#342e25;font-size:20px}
+.interview{position:relative;min-height:76svh;align-content:stretch}
+.room{background-image:url(office.png);background-size:100% 100%}
+.walk{position:absolute;left:27%;top:6%;height:134%;animation:approach 2.4s ease-in-out both;transform-origin:50% 40%}
+.walk svg{height:100%;width:auto;animation:pace .4s ease-in-out 6}
+.room:after{content:"";position:absolute;inset:0;background:inherit;clip-path:polygon(0 52%,15% 52%,19% 83%,100% 83%,100% 100%,0 100%)}
+.hair,.stride{transform-box:fill-box;transform-origin:top center}
+.hair{animation:wind 2.6s ease-in-out infinite}
+.walk .stride{animation:step .8s ease-in-out 3}
+.walk .other{animation-direction:reverse}
+.speech{position:absolute;top:14%;left:55%;width:41%;padding:clamp(14px,2vw,32px);border-radius:24px 24px 24px 2px;animation:arrive .4s 2.2s both}
+.speech p{min-height:7em;font:20px/1.6 KaiTi,serif}
+.speech button:disabled{opacity:.4}
+.speech .row{gap:3px}
+@keyframes arrive{from{opacity:0;transform:translateY(16px);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}
+@keyframes approach{from{transform:translate(45%,-18%) scale(.36)}to{transform:none}}
+@keyframes step{25%{transform:translateY(-6px) rotate(6deg) scaleY(.89)}75%{transform:rotate(-4deg) scaleY(1.03)}}
+@keyframes pace{50%{transform:translateY(-.9%)}}
+@keyframes wind{50%{transform:skewX(10deg) rotate(-3deg)}}
+@keyframes sway{50%{transform:rotate(3deg)}}
+.project .spread{animation:arrive .42s both}
+@media(max-width:960px){
+.speech p{font-size:17px}.speech{left:52%;width:46%}
+}
+@media(max-width:760px){
+.gallery .girl{top:8%}.desk{aspect-ratio:1.1;max-height:55svh}
+.desk:has(video){aspect-ratio:16/9}
+.singer{width:61%;left:19%}.invite{padding:9px;font-size:13px}.invite button{margin-left:6px}.studio .row{gap:6px}
+.interview{display:flex;justify-content:center;gap:9px}
+.room{height:36svh;flex:none}.walk{left:35%}
+.speech{position:relative;inset:auto;width:100%;padding:12px 15px;border-radius:4px 18px 18px}
+.speech p{font-size:16px;min-height:6.4em;margin:4px 0}
+}
+@media(prefers-reduced-motion:reduce){.project .spread,.speech,.singer,.walk,.walk svg,.walk .stride,.hair{animation:none}}
+.invite{z-index:2;top:7%}
+.singer{pointer-events:none;width:36%;left:32%}
+.speech p{min-height:0}
+@media(max-width:760px){
+.interview{flex-direction:column}
+.room{height:min(36svh,65vw)}
+.speech p{min-height:6.4em}
+.singer{width:60%;left:20%}
+.gallery .index a:not([href="#hummi"]) .canvas>svg{width:110%;margin-left:-5%}
+}

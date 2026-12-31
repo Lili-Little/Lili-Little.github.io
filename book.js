@@ -1,7 +1,7 @@
 const projects=[
 ['chipnote','ChipNote','电路设计助手','查手册时，我想把参数出处和计算过程放在一起。ChipNote 支持 PDF 选段问答、原文定位和方案保存。','我把 I²C 上拉校验和 LDO 热估算做成可重复调用的工具。模型提取参数，本地程序负责复核。','换一个负载电流，看看稳压器要消耗多少功率。'],
 ['livecut','LiveCut','演唱会初剪','几十段演唱会素材，怎么剪成一分钟？LiveCut 先按开场、演唱、互动等段落排出初剪，再让人逐段替换。','素材导入后可在本地排队分析。远景或多人镜头追踪不准时，可以手动点选、复查和撤销。','选一种剪辑偏好，再播放时间线，看看 60 秒如何分配。'],
-['hummi','hummi','分句练唱','练新歌时，有些句子想自己试，有些想先听示范。hummi 让一只像素小猫陪你逐句练唱。','开发版用 MiniCPM-o 把自然语言转成分句安排。图中离线试用版使用预设分工和模拟主唱。','选好分工，逐句切换。试试唱到一半临时换人。'],
+['hummi','hummi','分句练唱','练新歌时，有些句子想自己试，有些想先听示范。hummi 让一只像素小猫陪你逐句练唱。','开发版用 MiniCPM-o 把自然语言转成分句安排。离线试用版使用预设分工和模拟主唱。','选好分工，逐句切换。试试唱到一半临时换人。'],
 ['boat','全地形气垫船','无线遥控与驱动','船底充气形成气垫，后方螺旋桨提供推力，舵机控制方向。我独立负责遥控器和主控板的设计、调试与测试。','遥控器通过 UART 与 KT6368A 通信。初版有刷电机存在电刷磨损和电磁干扰，后续改用无刷驱动。','实验室实拍 · 观察船体推进与转向。',[['remote.png','遥控器'],['v1.png','主控 1.0'],['v2.png','主控 2.0']]],
 ['knee','智能护膝','羽毛球运动监测','BL618 接收姿态传感器数据，通过 BLE 连接微信小程序。系统演示了高远球、平球、杀球识别和异常姿态提醒。','我参与了传感器接口、数据处理、蓝牙传输与小程序联调。蜂鸣器用于现场提醒，运动结束后可查看报告。','设备联调实拍 · 观察传感器姿态变化和屏幕反馈。',[['bl618.jpg','BL618'],['sensor.png','佩戴装置']]]
 ];
@@ -24,17 +24,18 @@ function render(){
  if(index>=0){
  const [key,name,type,desc,extra,hint,parts]=projects[index];
  document.querySelector('header').insertAdjacentHTML('beforeend',`<details class="mobile-index"><summary>☰ 项目</summary>${sidebar()}</details>`);
- page.innerHTML=`<div class="project">${sidebar()}<div class="spread"><div><small>0${index+1} / 05　·　${type}</small><br><h2>${name}</h2><p>${desc}</p><p>${mode?hint:extra}</p><div class="tabs">${button('项目简介','info',!mode)}${button(parts?'看实拍 ▶':'试一试 ↗','demo',mode)}</div></div><div class="stage"></div></div></div>
+ page.innerHTML=`<div class="project">${sidebar()}<div class="spread"><div><small>0${index+1} / 05　·　${type}</small><br><h2>${name}</h2><p>${desc}</p><p>${mode?hint:extra}</p><div class="tabs">${index===2?'<a href="#hummi">回桌面</a>':''}${button('项目简介','info',!mode)}${button(parts?'看实拍 ▶':'试一试 ↗','demo',mode)}</div></div><div class="stage"></div></div></div>
  <footer><a href="#work">← 作品目录</a><a href="#${projects[(index+4)%5][0]}">上一项</a><a href="#${projects[(index+1)%5][0]}">下一项 →</a></footer>`;
  document.querySelector('.mobile-index').onclick=e=>{if(e.target.closest('a'))e.currentTarget.open=false};
- stage();
+ if(index===2&&!tab)desk();else stage();
+ }else if(id==='about'){interview();
  }else if(id==='work'){
  const selected=groups.find(g=>g[1]===tab);
  const ids=selected?selected[2]:groups.flatMap(g=>g[2]);
  const filters=[['全部',''],...groups].map(([title,slug])=>`<a href="#work${slug?'/'+slug:''}" ${(selected?.[1]||'')===slug?'aria-current="page"':''}>${title}</a>`).join('');
  page.innerHTML=`<section class="gallery"><div class="gallery-title"><div><h2>Catalogue</h2>　作品目录</div><div class="filters">${filters}</div></div>${sky(ids)}</section><footer><a href="#home">← 封面</a><a href="#${projects[ids[0]][0]}">从第一项开始 →</a></footer>`;
- }else if(id==='about'||id==='contact'){
- page.innerHTML='<section class="note">'+(id==='about'?'<div><h2>About me</h2>　关于我</div><p>我是李桐，本科就读于广东工业大学自动化专业，目前在广东工业大学攻读控制科学与工程硕士学位。</p><p>我用 Altium Designer 画过电机驱动板、遥控器和主控板。最近也在做 AI 应用，灵感来自查芯片手册、剪演唱会视频和练歌时遇到的问题。</p>':'<div><h2>Thank you !</h2>　联系我</div><p>李桐 · Li Tong</p><p><a href="mailto:litong5228@163.com">litong5228@163.com ↗</a></p><p><a href="https://github.com/Lili-Little">GitHub / Lili-Little ↗</a></p>')+'</section><footer><a href="#home">← 封面</a><a href="#work">作品目录 →</a></footer>';
+ }else if(id==='contact'){
+ page.innerHTML='<section class="note">'+'<div><h2>Thank you !</h2>　联系我</div><p>李桐 · Li Tong</p><p><a href="mailto:litong5228@163.com">litong5228@163.com ↗</a></p><p><a href="https://github.com/Lili-Little">GitHub / Lili-Little ↗</a></p>'+'</section><footer><a href="#home">← 封面</a><a href="#work">作品目录 →</a></footer>';
  }else page.innerHTML=document.querySelector('#cover').innerHTML+'<footer>'+projects.map((_,i)=>link(i)).join('')+'</footer>';
  window.scrollTo(0,0);
 }
@@ -60,7 +61,7 @@ function stage(){
 }
 page.onclick=e=>{
  const a=e.target.dataset.action;if(!a)return;
- if(a==='demo'||a==='info'){location.hash=projects[index][0]+(a==='demo'?'/demo':'');return}
+ if(a==='demo'||a==='info'){location.hash=projects[index][0]+(a==='demo'?'/demo':index===2?'/info':'');return}
  clearInterval(timer);running=a==='play'&&!running;
  if(a.startsWith('pick')){choice=Number(a.slice(4));step=0;swap=false}
  if(a==='reset'||step===60)step=0;
