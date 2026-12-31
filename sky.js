@@ -1,7 +1,8 @@
-const studies=[[40,86,462,370],[543,14,449,480],[1045,34,452,418],[21,600,512,362],[584,537,358,454],[1007,506,440,514]];
+const studies=[[41,92,448,360],[590,40,355,447],[1089,20,368,479],[47,543,419,448],[533,570,463,369],[1007,506,440,514]];
+const melody=`<g class="melody" stroke="none" aria-hidden="true"><text x="147" y="49">♪</text><text x="153" y="31">♫</text><text x="132" y="16">♪</text></g>`;
 function study(n,x,y,w,h){
  const ratio=studies[n][2]/studies[n][3], fit=Math.min(w,h*ratio); x+=(w-fit)/2; y+=(h-fit/ratio)/2; w=fit;h=fit/ratio;
- return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${studies[n].join(' ')}" style="overflow:hidden"><image href="journal.png" width="1536" height="1024"/></svg>`;
+ return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${studies[n].join(' ')}" style="overflow:hidden"><image href="${n===5?'journal.png':'laundry.png'}" width="1536" height="1024"/></svg>`;
 }
 function laundry(ids,compact,row){
  const width=compact?640:1200,h=compact?400:425;
@@ -16,7 +17,7 @@ function laundry(ids,compact,row){
  const x=(last?.415:.5)+(j-(ids.length-1)/2)*(compact?.305:ids.length===5?.157:.235);
  const [key,name,type]=projects[i];
  const tilt=Math.atan((compact?172:288)*(1-2*x)/width)*180/Math.PI;
- return `<a href="#${key}" style="left:${x*100}%;top:${y(x)/h*100}%;--angle:${tilt}deg;--delay:-${i*1.43}s;--period:${4.5+i*.41}s"><div class="canvas"><i></i><svg viewBox="0 0 180 153" aria-hidden="true" stroke-width="2.6">${study(i,2,0,176,151)}</svg><strong>${name}</strong><small>0${i+1} · ${type}</small></div></a>`;
+ return `<a href="#${key}" style="left:${x*100}%;top:${y(x)/h*100}%;--angle:${tilt}deg;--delay:-${i*1.43}s;--period:${4.5+i*.41}s"><div class="canvas"><i></i><svg viewBox="0 0 180 153" aria-hidden="true" stroke-width="2.6">${study(i,2,-4,176,151)}${i===2?melody:''}</svg><strong>${name}</strong><small>0${i+1} · ${type}</small></div></a>`;
  }).join('');
  return `<div class="line" style="aspect-ratio:${width}/${h}">${wire}<div class="index">${cards}</div>${girl}</div>`;
 }

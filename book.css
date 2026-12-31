@@ -132,7 +132,17 @@ body:has(.gallery):before{background:linear-gradient(90deg,transparent 45%,#5436
 body:has(.gallery):before{background: url(wash.png) center/cover}
 }
 @media(prefers-reduced-motion:reduce){.girl{transition:none}}
-.gallery .canvas i{inset:0;left:50%;height:18%;width:1px;background:#674834;z-index:-1}
-.gallery .index a[href="#hummi"] i{height:25%;left:57%;transform:rotate(-23deg);transform-origin:bottom;left:38%}
-.gallery .index a[href="#livecut"] i{height:12%;transform:rotate(21deg);transform-origin:top}
-.gallery .index a[href="#boat"] i{height:23%;transform:rotate(-12deg);transform-origin:top}
+
+.gallery .canvas i{display:none}
+.gallery .canvas:before,.gallery .canvas:after{display:block;top:-4%;left:calc(50% - var(--pin,15%) - 2%);height:13%;z-index:1}
+.gallery .canvas:after{left:calc(50% + var(--pin,15%) - 2%);transform:rotate(-10deg)}
+.gallery [href="#livecut"]{--pin:14%}
+.gallery [href="#boat"]{--pin:13%}
+.gallery [href="#knee"]{--pin:12%}
+.gallery [href="#hummi"]{--pin:0%}
+.gallery [href="#hummi"] .canvas:after{display:none}
+.melody text{font:bold 29px Georgia,serif;fill:#844334;animation:sing 3s ease-out infinite}
+.melody text:nth-child(2){animation-delay:-1s;fill:#246455}
+.melody text:nth-child(3){animation-delay:-2s;fill:#ad3827}
+@keyframes sing{0%{opacity:0;transform:translate(-20px,17px)}22%,66%{opacity:1}100%{opacity:0;transform:translate(15px,-42px)}}
+@media(prefers-reduced-motion:reduce){.melody text{animation:none}}
