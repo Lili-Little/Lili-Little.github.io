@@ -5,10 +5,11 @@ function applicant(){
  <path fill="${blue}" d="M68 107l-29 13-20 100 19 5 18-57-13 65 42-1 4-16 7 15 39-2-12-67 16 57 19-6-24-97-30-9-15 71Z"/>
  <path d="M67 110l-11 18 11 2-7 9 29 39 26-40-8-6 11-4-14-21M64 196l12-2m30 0 11 1"/>
  <circle cx="90" cy="192" r="3" fill="${gold}"/><path d="M23 222q-9 28 9 13l3-11m106-5q17 31 13-4" fill="${paper}"/>
- <path class="hair" fill="${ink}" d="M37 43Q42 12 91 12q40-3 50 50 6 15 19 12-4 22-48 19L37 92 23 80Q39 65 37 43"/>
+ <g class="cv" transform="rotate(9 137 183)"><path d="M113 157h45v64h-45z" fill="${paper}"/><path d="M122 171h16m-16 10h28m-28 8h28m-28 8h18" stroke-width="2"/><path d="M158 194q-14-4-11 7l12 3z" fill="#ffe2c2"/></g>
+ <g class="face"><path class="hair" fill="${ink}" d="M37 43Q42 12 91 12q40-3 50 50 6 15 19 12-4 22-48 19L37 92 23 80Q39 65 37 43"/>
  <path fill="${paper}" d="M46 55Q80 47 95 26q9 24 29 26c14-13 20 18 0 19-9 48-90 36-78-16Z"/>
- <path d="M63 59v3m35-4v3M79 63l-5 8 6 1m-9 9q10 9 22-3"/>
- <path stroke="${red}" stroke-width="5" d="M53 72l8-1m39-2 8-1M46 36l11-7"/>
+ <path class="eyes" d="M63 59v3m35-4v3"/><path d="M79 63l-5 8 6 1"/><path class="mouth" d="M71 80q10 9 22-3"/>
+ <path stroke="${red}" stroke-width="5" d="M53 72l8-1m39-2 8-1M46 36l11-7"/></g>
  </svg>`;
 }
 const talk=[
@@ -17,7 +18,7 @@ const talk=[
  '我喜欢画电路板。气垫船的遥控器和主控板都由我设计、调试。',
  '做智能护膝时，我参与了传感器数据处理和蓝牙联调。',
  '我也做 AI 应用，帮自己查芯片手册、剪视频、练唱。',
- '我想继续做硬件设计和嵌入式开发。谢谢您听我介绍！'
+ '谢谢您听我介绍，期待有机会一起做硬件和嵌入式开发！'
 ];
 function panel(){
  const heads=[
@@ -32,25 +33,67 @@ function panel(){
  <path d="M-82 124Q-81 39-17 32H18Q85 38 80 124" fill="${['#728fa6','#8daba8','#718ba8','#8b9eb6'][i]}"/>
  <path d="M-36 39L0 70 39 39" fill="#eeeae0"/>
  ${i===3?'<circle cx="5" cy="-54" r="22" fill="#383633"/>':''}
- <path d="${d}" fill="${i===2?'#675b50':'#393735'}"/>
+ <path class="judgeHead" d="${d}" fill="${i===2?'#675b50':'#393735'}"/>
  ${i===0?'<path d="M-9 26q-22 9-12 45l10-8 8 9 7-43" fill="#393735"/><path d="M-9 31l13 2" stroke="#fcba68" stroke-width="6"/>':''}
  ${i===2?'<path d="M49 3q23-12 12 14l-10 6m-95-5-11-10" fill="#eac39f"/>':''}
  <path d="M-80 130l2-38q0-17 20-16l115-3q24 1 23 22v35" fill="#565957"/>
  </g>`).join('')}</svg>`;
 }
+let introTimeout;
 function interview(){
- page.innerHTML=`<section class="audition"><div class="meeting"><div class="walk">${applicant()}</div><div class="bubbles" aria-live="polite"></div>${panel()}</div>
- <div class="row controls"><strong>About me</strong><small id="count"></small><button id="advance" class="active">下一句 →</button></div></section><footer><a href="#work">← 作品目录</a><a href="#contact">联系我 ↗</a></footer>`;
- const box=page.querySelector('.bubbles'),next=page.querySelector('#advance');
- let n=0;
- function say(){
-  if(n===talk.length){location.hash='work';return}
-  const bubble=document.createElement('p');
-  bubble.textContent=talk[n++];box.append(bubble);
-  page.querySelector('#count').textContent=n+' / '+talk.length;
-  if(n===talk.length)next.textContent='看作品 →';
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const from=page.querySelector('.girl .candidate'),start=from?.getBoundingClientRect();
+ let ghost;
+ if(from&&!reduced){
+  ghost=page.cloneNode(true);ghost.removeAttribute('id');ghost.inert=true;
+  const rect=page.getBoundingClientRect();
+  Object.assign(ghost.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',pointerEvents:'none',zIndex:3});
+  ghost.querySelector('.girl').remove();document.body.append(ghost);
+  const fade=ghost.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'});
+  fade.onfinish=()=>ghost.remove();
  }
- say(); next.onclick=say;
+ page.innerHTML=`<section class="audition"><div class="meeting"><div class="walk">${applicant()}</div><div class="bubbles" aria-live="polite"></div>${panel()}</div>
+ <div class="row controls"><strong>About me</strong><small id="count"></small><button id="skip">跳过动画</button><button id="advance" class="active">下一句 →</button></div></section><footer><a href="#work">← 作品目录</a><a href="#contact">联系我 ↗</a></footer>`;
+ const box=page.querySelector('.bubbles'),next=page.querySelector('#advance'),skip=page.querySelector('#skip'),walk=page.querySelector('.walk'),meeting=page.querySelector('.meeting');
+ const person=walk.firstElementChild;
+ let n=0,entering=!reduced;
+ const head=person.querySelector('.face');
+ function bow(){if(!reduced)head.animate([{transform:'none'},{transform:'translateY(7px) rotate(9deg)'},{transform:'none'}],{duration:620})}
+ function settle(){
+  if(!entering)return;
+  entering=false;meeting.classList.remove('arriving');
+  walk.getAnimations({subtree:true}).concat(meeting.getAnimations(),page.querySelector('.judges').getAnimations()).forEach(a=>{if(a.effect.getTiming().iterations!==Infinity)a.finish()});
+  ghost?.remove();bow();
+ }
+ function finish(){
+  meeting.onclick=null;meeting.classList.add('done');bow();
+  page.querySelector('.controls').innerHTML='<button id="again">重播</button><a class="give" download="李桐-个人简历.pdf" href="resume.pdf">下载简历 ↓</a><a href="#contact">联系我</a><a href="#work">看作品 →</a>';
+  page.querySelector('#again').onclick=interview;
+  page.querySelector('.give').onclick=()=>{if(!reduced)person.querySelector('.cv').animate([{transform:'none'},{transform:'translate(-23px,-26px) scale(1.6) rotate(-10deg)'},{transform:'none'}],{duration:950})};
+ }
+ function say(all=false){
+  clearTimeout(introTimeout);settle();
+  if(all)meeting.classList.add('skipped');
+  do{
+   const bubble=document.createElement('p');
+   bubble.textContent=talk[n++];box.append(bubble);
+  }while(all&&n<talk.length);
+  if(!all&&!reduced){
+   person.querySelector('.mouth').animate([{transform:'scaleY(1)'},{transform:'scaleY(2)'},{transform:'scaleY(1)'}],{duration:260,iterations:5});
+   person.querySelector('.cv').animate([{transform:'none'},{transform:'rotate(5deg)'},{transform:'none'}],{duration:750});
+  }
+  page.querySelector('#count').textContent=n+' / '+talk.length;
+  if(n===talk.length)finish();else introTimeout=setTimeout(()=>say(),2500);
+ }
+ meeting.onclick=next.onclick=()=>say();skip.onclick=()=>say(true);
+ if(reduced){say(true);return}
+ meeting.classList.add('arriving');
+ const end=walk.getBoundingClientRect(),scale=start?start.height/end.height:.53;
+ const dx=start?start.left+start.width/2-end.left-end.width/2:innerWidth*.33;
+ const dy=start?start.top-end.top:end.height*.25;
+ walk.animate([{transform:`translate(${dx}px,${dy}px) scale(${scale})`,clipPath:'inset(0 -25%)'},{offset:.65,transform:'translate(6%,5%) scale(.75)',clipPath:'inset(0 -25%)'},{transform:'translate(0,0) scale(1)',clipPath:'inset(0 -25% 39%)'}],{duration:2050,easing:'cubic-bezier(.38,.05,.56,1)'});
+ page.querySelector('#count').textContent='0 / '+talk.length;
+ introTimeout=setTimeout(()=>say(),2520);
 }
 function evening(){
  return `<svg class="evening" viewBox="0 0 660 550" preserveAspectRatio="none" aria-hidden="true" style="stroke:#191f29;stroke-width:3">

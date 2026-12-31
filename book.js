@@ -1,6 +1,6 @@
 const projects=[
-['chipnote','ChipNote','电路设计助手','查手册时，我想把参数出处和计算过程放在一起。ChipNote 支持 PDF 选段问答、原文定位和方案保存。','我把 I²C 上拉校验和 LDO 热估算做成可重复调用的工具。模型提取参数，本地程序负责复核。','换一个负载电流，看看稳压器要消耗多少功率。'],
-['livecut','LiveCut','演唱会初剪','几十段演唱会素材，怎么剪成一分钟？LiveCut 先按开场、演唱、互动等段落排出初剪，再让人逐段替换。','素材导入后可在本地排队分析。远景或多人镜头追踪不准时，可以手动点选、复查和撤销。','选一种剪辑偏好，再播放时间线，看看 60 秒如何分配。'],
+['chipnote','ChipNote','电路设计 Agent','ChipNote 是面向电子工程的 AI Agent。它能从设计需求中提取参数，请求调用计算工具，也支持 PDF 选段问答与原文定位。','我把 I²C 上拉校验和 LDO 热估算封装成工具。程序先检查调用请求，再执行计算，保留输入和结果供复核。','换一个负载电流，看看稳压器要消耗多少功率。'],
+['livecut','LiveCut','视频剪辑平台','LiveCut 是为演唱会 Vlog 开发的智能视频剪辑平台。先按开场、演唱、互动等段落排出初剪，再让人逐段替换。','素材导入后可在本地排队分析。远景或多人镜头追踪不准时，可以手动点选、复查和撤销。','选一种剪辑偏好，再播放时间线，看看 60 秒如何分配。'],
 ['hummi','hummi','分句练唱','练新歌时，有些句子想自己试，有些想先听示范。桌面伙伴 hummi 可以逐句陪练。这里展示的是设备概念设计，录屏演示的是软件原型。','开发版用 MiniCPM-o 把自然语言转成分句安排。离线试用版使用预设分工和模拟主唱。','选好分工，逐句切换。试试唱到一半临时换人。'],
 ['boat','全地形气垫船','无线遥控与驱动','船底充气形成气垫，后方螺旋桨提供推力，舵机控制方向。我独立负责遥控器和主控板的设计、调试与测试。','遥控器通过 UART 与 KT6368A 通信。初版有刷电机存在电刷磨损和电磁干扰，后续改用无刷驱动。','实验室实拍 · 观察船体推进与转向。',[['remote.png','遥控器'],['v1.png','主控 1.0'],['v2.png','主控 2.0']]],
 ['knee','智能护膝','羽毛球运动监测','BL618 接收姿态传感器数据，通过 BLE 连接微信小程序。系统演示了高远球、平球、杀球识别和异常姿态提醒。','我参与了传感器接口、数据处理、蓝牙传输与小程序联调。蜂鸣器用于现场提醒，运动结束后可查看报告。','设备联调实拍 · 观察传感器姿态变化和屏幕反馈。',[['bl618.jpg','BL618'],['sensor.png','佩戴装置']]]
@@ -15,6 +15,7 @@ function sidebar(){
  return `<aside><a class="all" href="#work">Catalogue</a>${items}</aside>`;
 }
 function render(){
+ clearTimeout(introTimeout);
  document.querySelector('.mobile-index')?.remove();
  clearInterval(timer);running=false;choice=step=0;swap=false;
  const [id,tab]=location.hash.slice(1).split('/');
@@ -24,7 +25,7 @@ function render(){
  if(index>=0){
  const [key,name,type,desc,extra,hint,parts]=projects[index];
  document.querySelector('header').insertAdjacentHTML('beforeend',`<details class="mobile-index"><summary>☰ 项目</summary>${sidebar()}</details>`);
- page.innerHTML=`<div class="project">${sidebar()}<div class="spread"><div><small>0${index+1} / 05　·　${type}</small><br><h2>${name}</h2><p>${desc}</p><p>${mode?hint:extra}</p><div class="tabs">${index===2?'<a href="#hummi">回桌面</a>':''}${button('项目简介','info',!mode)}${button(parts?'看实拍 ▶':'试一试 ↗','demo',mode)}</div></div><div class="stage"></div></div></div>
+ page.innerHTML=`<div class="project">${sidebar()}<div class="${index===2?'spread':'caseview'}"><div><small>0${index+1} / 05　·　${type}</small><br><h2>${name}</h2>${['<h3>电子电路设计 AI Agent</h3>','<h3>智能视频剪辑平台</h3>','','<h3>遥控器与主控板设计</h3>','<h3>BL618 运动监测系统</h3>'][index]}<p>${desc}</p><p>${mode?hint:extra}</p><div class="tabs">${index===2?'<a href="#hummi">回桌面</a>':''}${button('项目简介','info',!mode)}${button(parts?'看实拍 ▶':index===0?'LDO 计算':index===1?'时间线模拟':'试一试 ↗','demo',mode)}</div></div><div class="stage"></div></div></div>
  <footer><a href="#work">← 作品目录</a><a href="#${projects[(index+4)%5][0]}">上一项</a><a href="#${projects[(index+1)%5][0]}">下一项 →</a></footer>`;
  document.querySelector('.mobile-index').onclick=e=>{if(e.target.closest('a'))e.currentTarget.open=false};
  if(index===2&&!tab)desk();else stage();
@@ -43,7 +44,8 @@ function stage(){
  const box=document.querySelector('.stage'),[key,name,,,,,parts]=projects[index];
  const options=labels=>labels.map((l,i)=>button(l,'pick'+i,i===choice)).join('');
  if(!mode){
- box.innerHTML=parts?`<img src="${parts[choice][0]}" alt="${parts[choice][1]}"><p>${options(parts.map(p=>p[1]))}</p>`:`<img src="${key}.png" alt="${name} 操作界面">`;
+ if(index!==2){gallery(box,options);return}
+ box.innerHTML='<img src="hummi.png" alt="hummi 离线试用版">';
  }else if(parts){
  box.innerHTML=`<video controls playsinline preload="metadata" poster="${key}.jpg" src="${key}.mp4" aria-label="${name}无声实拍"></video><small>实拍节选 · 无声</small>`;
  }else if(index===0){
@@ -80,3 +82,27 @@ document.addEventListener('keydown',e=>{
  const menu=document.querySelector('.mobile-index[open]');
  if(menu&&e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}
 });
+const galleries=[
+ [['chipnote.png','设计工作台'],['study.png','手册问答'],[null,'Agent 流程']],
+ [['editor.png','剪辑台'],['livecut.png','分段方案'],['evidence.png','选段依据']]
+];
+function openImage(image){
+ const dialog=document.createElement('dialog');
+ dialog.className='lightbox';
+ dialog.innerHTML='<button>关闭 ×</button>';
+ dialog.append(image.cloneNode());document.body.append(dialog);
+ dialog.onclick=e=>{if(e.target.tagName!=='IMG')dialog.close()};
+ dialog.onclose=()=>dialog.remove();dialog.showModal();
+}
+function gallery(box,options){
+ const [key,name,,,,,parts]=projects[index],slides=parts||galleries[index];
+ const [file,label]=slides[choice];
+ box.classList.add(['lab','editor','practice','hardware','hardware'][index]);
+ const flow='<div class="flow"><div>输入电路需求，选择计算模块</div>↓<div>DeepSeek 提取参数，请求调用工具</div>↓<div>程序检查工具名与参数</div>↓<div>I²C 上拉校验或 LDO 热估算</div>↓<div>保存输入、结果和判定，供本地复核</div></div>';
+ box.innerHTML=(file?`<img src="${file}" alt="${name} · ${label}" tabindex="0" role="button" aria-label="放大查看${label}">`:flow)+`<p>${options(slides.map(s=>s[1]))}</p>`+(file?'<small>点击图片放大</small>':'');
+ const image=box.querySelector('img');
+ if(image){
+ image.onclick=()=>openImage(image);
+ image.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();openImage(image)}};
+ }
+}
