@@ -47,7 +47,7 @@ h2{margin:5px 0}.stage p{margin:5px 0}output{margin:8px 0}.track{margin:10px 0}
 @media(max-width:380px){.index small{margin-left:auto;max-width:70px}.index strong{font-size:17px}}
 .filters{display:flex;gap:26px;margin:20px 0 0}
 .filters a[aria-current]{border-bottom:2px solid;border-radius:8%}
-.project{display:grid;grid-template-columns:18% 79%;gap:3%;align-items:center}
+.project{display:block}
 aside{border-right:1px dashed #aaa89d;padding-right:12px}
 .all{font:bold 27px var(--pen);display:block;transform:rotate(-3deg)}
 .group{margin:26px 0 10px}
@@ -56,14 +56,20 @@ aside{border-right:1px dashed #aaa89d;padding-right:12px}
 .group a[aria-current]{background:#e5edfb;border-radius:9px 3px 12px 4px;font-weight:bold;transform:rotate(-1deg)}
 .project h2{font-size:clamp(28px,3.3vw,44px)}
 .project .spread{grid-template-columns:38% 58%}
-.mobile-index{display:none}
-@media(max-width:960px){
-.project{display:block}.project>aside,header:has(.mobile-index) nav>a:first-child{display:none}
-.mobile-index{display:block;order:1;position:relative;margin-left:auto}
-.mobile-index summary{cursor:pointer;list-style:none;color:var(--blue)}
-.mobile-index aside{position:absolute;top:115%;right:-10px;width:210px;padding:16px;background:#fdfcf7;box-shadow:4px 5px #2222;border:1px solid #333;z-index:5}
-.mobile-index .group{margin:12px 0 0}
-header:has(.mobile-index) nav{order:2}
+.catalog-menu{position:relative;order:1;z-index:20}
+header:has(.catalog-menu) nav{order:2;margin-left:auto}
+header:has(.catalog-menu) nav>a:first-child{display:none}
+.catalog-menu summary{cursor:pointer;list-style:none;color:var(--blue);font:bold 21px var(--pen);padding:8px 0}
+.catalog-menu summary::-webkit-details-marker{display:none}
+.catalog-menu aside{position:absolute;top:110%;left:0;width:235px;background:#fffdf6;box-shadow:4px 5px #2222;border:1px solid #333;border-radius:4px;padding:18px;max-height:75svh;overflow:auto}
+.catalog-menu .all{font-size:20px}
+.catalog-menu .group{margin:14px 0 0}
+.project .studio{width:min(100%,116svh);margin:auto}
+@media(max-width:760px){
+header:has(.catalog-menu){gap:10px}
+.catalog-menu summary{font-size:16px}
+.catalog-menu aside{left:-50px;width:min(230px,75vw)}
+.project .studio{width:100%}
 }
 @media(max-width:760px){.filters{margin:10px 0;gap:18px}.index{min-height:49svh;align-content:start}.project h2{font-size:30px}}
 @media(max-height:680px) and (min-width:1101px){.group{margin:8px 0}.group a{padding:3px}}
@@ -303,7 +309,7 @@ body,body:has(.gallery){background:#fffdf6;color:#292721;--blue:#305ea0}
 .controls{justify-content:flex-end}
 .controls strong,.controls #again{margin-right:auto}
 .controls a{border-bottom:1px solid}
-.controls .give{color:var(--blue);font-weight:bold}
+
 .girl:is(:hover,:focus-visible):before{content:'认识一下我吧！';position:absolute;right:45%;bottom:99%;padding:4px 12px;white-space:nowrap;border:1.5px solid;border-radius:16px 16px 1px 16px;background:#fffdf6;font:18px KaiTi,sans-serif}
 @keyframes enterRoom{from{background:transparent}to{background:#e5e3db}}
 @keyframes seat{from{translate:0 55%;opacity:0}to{translate:0;opacity:1}}

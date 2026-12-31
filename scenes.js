@@ -17,7 +17,7 @@ const talk=[
  '我本科读自动化，现在在广东工业大学读控制科学与工程硕士。',
  '我喜欢画电路板。气垫船的遥控器和主控板都由我设计、调试。',
  '做智能护膝时，我参与了传感器数据处理和蓝牙联调。',
- '我也做 AI 应用，帮自己查芯片手册、剪视频、练唱。',
+ '我也做 AI 产品开发，帮自己查芯片手册、剪视频、练唱。',
  '谢谢您听我介绍，期待有机会一起做硬件和嵌入式开发！'
 ];
 function panel(){
@@ -67,9 +67,8 @@ function interview(){
  }
  function finish(){
   meeting.onclick=null;meeting.classList.add('done');bow();
-  page.querySelector('.controls').innerHTML='<button id="again">重播</button><a class="give" download="李桐-个人简历.pdf" href="resume.pdf">下载简历 ↓</a><a href="#contact">联系我</a><a href="#work">看作品 →</a>';
+  page.querySelector('.controls').innerHTML='<button id="again">重播</button><a href="#contact">联系我</a><a href="#work">看作品 →</a>';
   page.querySelector('#again').onclick=interview;
-  page.querySelector('.give').onclick=()=>{if(!reduced)person.querySelector('.cv').animate([{transform:'none'},{transform:'translate(-23px,-26px) scale(1.6) rotate(-10deg)'},{transform:'none'}],{duration:950})};
  }
  function say(all=false){
   clearTimeout(introTimeout);settle();

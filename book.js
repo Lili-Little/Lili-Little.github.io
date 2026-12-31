@@ -9,14 +9,14 @@ const page=document.querySelector('#page');
 const link=(i)=>'<a href="#'+projects[i][0]+'">'+projects[i][1]+'</a>';
 const button=(text,action,active=false)=>'<button class="'+(active?'active':'')+'" data-action="'+action+'">'+text+'</button>';
 let timer,index,mode,choice,step,swap,running;
-const groups=[['AI 应用','ai',[0,1,2]],['硬件设计','hardware',[3,4]]];
+const groups=[['AI 产品开发','ai',[0,1,2]],['硬件设计','hardware',[3,4]]];
 function sidebar(){
  const items=groups.map(([title,slug,ids])=>`<div class="group"><a class="category" href="#work/${slug}">${title} ↗</a>${ids.map(i=>`<a href="#${projects[i][0]}" ${index===i?'aria-current="page"':''}><small>0${i+1}</small>${projects[i][1]}</a>`).join('')}</div>`).join('');
- return `<aside><a class="all" href="#work">Catalogue</a>${items}</aside>`;
+ return `<aside><a class="all" href="#work">全部作品 ↗</a>${items}</aside>`;
 }
 function render(){
  clearTimeout(introTimeout);
- document.querySelector('.mobile-index')?.remove();
+ document.querySelector('.catalog-menu')?.remove();
  clearInterval(timer);running=false;choice=step=0;swap=false;
  const [id,tab]=location.hash.slice(1).split('/');
  index=projects.findIndex(p=>p[0]===id);mode=tab==='demo';
@@ -24,10 +24,10 @@ function render(){
  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+(index>=0?'work':id)));
  if(index>=0){
  const [key,name,type,desc,extra,hint,parts]=projects[index];
- document.querySelector('header').insertAdjacentHTML('beforeend',`<details class="mobile-index"><summary>☰ 项目</summary>${sidebar()}</details>`);
- page.innerHTML=`<div class="project">${sidebar()}<div class="${index===2?'spread':'caseview'}"><div><small>0${index+1} / 05　·　${type}</small><br><h2>${name}</h2>${['<h3>电子电路设计 AI Agent</h3>','<h3>智能视频剪辑平台</h3>','','<h3>遥控器与主控板设计</h3>','<h3>BL618 运动监测系统</h3>'][index]}<p>${desc}</p><p>${mode?hint:extra}</p><div class="tabs">${index===2?'<a href="#hummi">回桌面</a>':''}${button('项目简介','info',!mode)}${button(parts?'看实拍 ▶':index===0?'LDO 计算':index===1?'时间线模拟':'试一试 ↗','demo',mode)}</div></div><div class="stage"></div></div></div>
+ document.querySelector('header').insertAdjacentHTML('beforeend',`<details class="catalog-menu"><summary>☰ Catalogue</summary>${sidebar()}</details>`);
+ page.innerHTML=`<div class="project"><div class="${index===2?'spread':'caseview'}"><div><small>0${index+1} / 05　·　${type}</small><br><h2>${name}</h2>${['<h3>电子电路设计 AI Agent</h3>','<h3>智能视频剪辑平台</h3>','','<h3>遥控器与主控板设计</h3>','<h3>BL618 运动监测系统</h3>'][index]}<p>${desc}</p><p>${mode?hint:extra}</p><div class="tabs">${index===2?'<a href="#hummi">回桌面</a>':''}${button('项目简介','info',!mode)}${button(parts?'看实拍 ▶':index===0?'LDO 计算':index===1?'时间线模拟':'试一试 ↗','demo',mode)}</div></div><div class="stage"></div></div></div>
  <footer><a href="#work">← 作品目录</a><a href="#${projects[(index+4)%5][0]}">上一项</a><a href="#${projects[(index+1)%5][0]}">下一项 →</a></footer>`;
- document.querySelector('.mobile-index').onclick=e=>{if(e.target.closest('a'))e.currentTarget.open=false};
+ document.querySelector('.catalog-menu').onclick=e=>{if(e.target.closest('a'))e.currentTarget.open=false};
  if(index===2&&!tab)desk();else stage();
  }else if(id==='about'){interview();
  }else if(id==='work'){
@@ -75,11 +75,11 @@ window.onhashchange=render;render();
 
 
 document.addEventListener('click',e=>{
- const menu=document.querySelector('.mobile-index[open]');
+ const menu=document.querySelector('.catalog-menu[open]');
  if(menu&&!menu.contains(e.target))menu.open=false;
 });
 document.addEventListener('keydown',e=>{
- const menu=document.querySelector('.mobile-index[open]');
+ const menu=document.querySelector('.catalog-menu[open]');
  if(menu&&e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}
 });
 const galleries=[
