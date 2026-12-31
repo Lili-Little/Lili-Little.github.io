@@ -4,8 +4,10 @@ function applicant(){
  <path fill="${paper}" d="M73 89v29H58l30 65 23-67-11-3V88Z"/>
  <path fill="${blue}" d="M68 107l-29 13-20 100 19 5 18-57-13 65 42-1 4-16 7 15 39-2-12-67 16 57 19-6-24-97-30-9-15 71Z"/>
  <path d="M67 110l-11 18 11 2-7 9 29 39 26-40-8-6 11-4-14-21M64 196l12-2m30 0 11 1"/>
- <circle cx="90" cy="192" r="3" fill="${gold}"/><path d="M23 222q-9 28 9 13l3-11m106-5q17 31 13-4" fill="${paper}"/>
- <g class="cv" transform="rotate(9 137 183)"><path d="M113 157h45v64h-45z" fill="${paper}"/><path d="M122 171h16m-16 10h28m-28 8h28m-28 8h18" stroke-width="2"/><path d="M158 194q-14-4-11 7l12 3z" fill="#ffe2c2"/></g>
+ <circle cx="90" cy="192" r="3" fill="${gold}"/><path d="M23 222q-9 28 9 13l3-11" fill="${paper}"/>
+ <g class="cv"><path fill="${blue}" d="M134 176l16-4 11 34q4 16-10 16l-25-8 5-17 12 3z"/>
+ <path fill="${paper}" d="M94 151l48-4 6 75-49 4Z"/><path d="M105 164l16-1m-15 12 27-2m-26 12 27-2m-26 12 19-1" stroke-width="2"/>
+ <path d="M155 202q-3-7-11-6l-8 3q-6 5 0 8l7-1q1 10 8 8 6-3 4-12Z" fill="#fff4da"/></g>
  <g class="face"><path class="hair" fill="${ink}" d="M37 43Q42 12 91 12q40-3 50 50 6 15 19 12-4 22-48 19L37 92 23 80Q39 65 37 43"/>
  <path fill="${paper}" d="M46 55Q80 47 95 26q9 24 29 26c14-13 20 18 0 19-9 48-90 36-78-16Z"/>
  <path class="eyes" d="M63 59v3m35-4v3"/><path d="M79 63l-5 8 6 1"/><path class="mouth" d="M71 80q10 9 22-3"/>
@@ -79,7 +81,7 @@ function interview(){
   }while(all&&n<talk.length);
   if(!all&&!reduced){
    person.querySelector('.mouth').animate([{transform:'scaleY(1)'},{transform:'scaleY(2)'},{transform:'scaleY(1)'}],{duration:260,iterations:5});
-   person.querySelector('.cv').animate([{transform:'none'},{transform:'rotate(5deg)'},{transform:'none'}],{duration:750});
+
   }
   page.querySelector('#count').textContent=n+' / '+talk.length;
   if(n===talk.length)finish();else introTimeout=setTimeout(()=>say(),2500);
@@ -117,14 +119,15 @@ function evening(){
  </svg>`;
 }
 function desk(){
- const room=page.querySelector('.spread');
+ const room=page.querySelector('.stage');
  room.classList.add('studio');
  room.innerHTML=`<div class="night"><div class="worktop">${evening()}
  <div class="monitor"><div class="idle"><b>♪ hummi</b><br>分句练唱 · 00:40</div></div>
  <button id="yes" aria-label="点击 hummi 播放练唱演示"><svg viewBox="0 0 180 153" aria-hidden="true">${hummiDevice()}</svg><span>点击 hummi ▶</span></button>
  <div class="greeting">来跟我一起唱歌吧～</div>
  </div><div class="felt"><div><b>项目简介</b>hummi 是带小屏幕的桌面练唱伙伴。你决定哪句自己唱，哪句需要它加入。</div><div><b>我的工作</b>我用 MiniCPM-o 把练唱要求转成分句计划，让主唱和 hummi 按句换人。</div><div><b>实现效果</b>先独唱两句，再一起唱。中途暂停，回来确认后就能接着练。</div></div></div>
- <div class="row"><strong>hummi</strong><a href="#hummi/info">项目简介 ↗</a><a href="#hummi/demo">试试分句 ↗</a></div>`;
+`;
+ page.querySelector('.summary').replaceChildren(room.querySelector('.felt'));
  const device=room.querySelector('#yes'),monitor=room.querySelector('.monitor');
  device.onclick=()=>{
   const current=monitor.querySelector('video');

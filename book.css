@@ -320,7 +320,6 @@ body,body:has(.gallery){background:#fffdf6;color:#292721;--blue:#305ea0}
 .eyes{animation:blink 4s infinite}
 .judges>g:nth-child(3) .judgeHead{animation:nod 5s infinite}
 .judges>g:nth-child(4) .judgeHead{animation:nod 7s 1s infinite}
-.girl:hover .cv{animation:nod .6s infinite}
 .bubbles p{animation:writeIn .44s ease-out}
 }
 .skipped .bubbles p{animation:none}
@@ -366,5 +365,109 @@ body,body:has(.gallery){background:#fffdf6;color:#292721;--blue:#305ea0}
 }
 .caseview .stage.editor:before,.caseview .stage.lab:before{display:none}
 @keyframes helloWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-20deg) translateY(-12px)}}
-@media(prefers-reduced-motion:no-preference){.girl:hover .cv{animation:helloWave .65s 3}}
 .meeting.arriving .judges{animation-duration:.65s;animation-delay:1.65s}
+.files{display:flex;flex-direction:column;justify-content:center;gap:7svh;min-height:75svh}
+.folders{display:grid;grid-template-columns:39% 39% 16%;gap:3%;align-items:end}
+.folder{--tone:#f7cc63;position:relative;padding:16px 12px 10px;background:var(--tone);border:2px solid #292721;border-radius:6px 18px 10px 12px}
+.folder:nth-child(2){--tone:#99c6d9}
+.tablabel{position:absolute;top:-32px;left:-2px;height:35px;width:51%;background:var(--tone);border:2px solid;border-bottom:0;border-radius:12px 22px 0 0;font:bold 18px/32px var(--pen);padding-left:16px}
+.sheet{position:relative;background:#fffef9;border:1.6px solid;border-radius:4px;padding:6% 7%;box-shadow:2px -5px #f3f0e3,3px -6px #393733;min-height:clamp(232px,34svh,310px)}
+.sheet h3{font:bold clamp(22px,2.15vw,32px) var(--pen);margin:0 0 15px}
+.sheet a{display:flex;align-items:center;gap:10px;border-top:1px dashed #aba89c;min-height:clamp(44px,6.6svh,64px)}
+.sheet a b{font:bold clamp(17px,1.62vw,23px) var(--pen)}
+.sheet a small{color:#65635b;font-size:13px}
+.sheet a span{margin-left:auto}
+.sheet a:hover{background:#fff6cf}
+.folder.picked .sheet h3{text-decoration:underline;text-decoration-color:var(--tone);text-underline-offset:5px}
+.files .girl{position:relative;inset:auto;width:100%;transform:none}
+.files .girl .candidate{width:100%;height:min(35svh,25vw)}
+.files .girl b{font-size:clamp(16px,2vw,24px)}
+.files .girl:hover{transform:translateY(-4px)}
+.catalog-menu aside{width:min(460px,90vw);display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.catalog-menu .all{grid-column:1/-1}
+.catalog-menu .group a{white-space:nowrap}
+body:has(.pager){--head:clamp(54px,10svh,88px);--foot:clamp(52px,10svh,86px)}
+body:has(.pager) header{height:var(--head);min-height:0}
+.pager{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:inherit;max-width:inherit;background:#fffdf6;z-index:5;margin:0;height:var(--foot);padding:0;display:grid;grid-template-columns:1fr 1fr 1fr}
+.pager a:nth-child(2){text-align:center}.pager a:last-child{text-align:right}
+.project{height:calc(100svh - var(--head) - var(--foot));overflow:auto;align-content:center}
+.project .caseview{min-height:0;grid-template-columns:38% 58%;gap:4%;align-items:stretch}
+.copy{display:flex;flex-direction:column;justify-content:center}
+.copy h2{font-size:clamp(28px,3.1vw,42px);display:block}
+.copy h3{margin:10px 0}
+.project .stage{width:100%;height:clamp(357px,63svh,630px);margin:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;box-shadow:none;border:1.5px solid #393b35;border-radius:8px;padding:14px}
+.project .stage:before{display:none}
+.project .stage>img{min-height:0;flex:1;max-height:none}
+.project .stage.editor,.project .stage.lab{background:#fffef9;color:inherit;border:1.5px solid #393b35}
+.project .stage.editor small{color:#305ea0}
+.project .stage.lab img{border:0}
+.project .stage.hardware{display:grid;grid-template-rows:minmax(0,1.7fr) 26px minmax(0,1fr);gap:4px}
+.hardware>video{height:100%;max-height:none!important;background:#242523;border-radius:5px}
+.plates{display:flex;gap:8px;border-top:1px dashed #b5b3a8;padding-top:8px;min-height:0}
+.project .plates button{margin:0;flex:1;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:5px;border:0;background:#f5f3ea}
+.plates img{height:100%;width:100%;object-fit:contain;max-height:none!important}
+.project .stage.studio{padding:0;background:#465565}
+.studio .night{display:block;width:100%;margin:0}
+.studio .worktop{max-height:100%;width:min(100%,72svh);margin:auto}
+.stage.studio #yes{padding:0;margin:0}
+.stage.studio .monitor button{padding:0 6px;margin:0}
+.copy .felt{margin:8px 0;padding:10px;display:grid;grid-template-columns:1fr;border-width:4px;gap:9px}
+.copy .felt div{font-size:13px;padding:6px 10px;transform:none}
+.copy .felt b{font-size:14px;display:inline;margin-right:8px}
+@media(max-width:960px){
+.catalog-menu aside{left:-70px}
+.sheet a small{display:none}
+}
+@media(max-width:760px){
+.files{gap:5svh}.folders{grid-template-columns:1fr 1fr;gap:3svh 10px;align-items:stretch}
+.files .girl{grid-column:1/-1;justify-self:center;width:auto;display:flex;align-items:center}
+.files .girl .candidate{height:20svh;width:auto}
+.files .girl:is(:hover,:focus-visible):before{display:none}
+.folder{padding:10px 4px 5px}.tablabel{font-size:14px;width:78%;padding-left:7px;top:-26px;height:28px;line-height:26px}
+.sheet{padding:10px 5px;min-height:0;height:100%}.sheet h3{font-size:18px;margin-bottom:8px}.sheet a{gap:2px;min-height:45px}.sheet a b{font-size:16px}
+.catalog-menu aside{position:fixed;left:5vw;top:var(--head);gap:0 4px;padding:12px 6px}
+.catalog-menu .group a{gap:5px;font-size:14px;padding:7px 2px}
+.project .caseview{gap:10px;display:flex;flex-direction:column}
+.copy h3{margin:2px 0;font-size:15px}.copy h2{font-size:24px;transform:none}.copy small{font-size:12px}
+.copy .summary p{font-size:13px;margin:4px 0}.copy .tabs{margin:3px 0}
+.project .stage{height:clamp(245px,43svh,430px);padding:8px}
+.project .stage.hardware{grid-template-rows:minmax(0,1.6fr) 18px minmax(0,1fr)}
+.project .plates button{font-size:12px;padding:0 2px;gap:1px}
+.copy .felt{padding:8px 4px 4px;grid-template-columns:repeat(3,1fr);gap:5px;margin:3px 0}
+.copy .felt div{font-size:12px;line-height:1.25;padding:5px 3px}.copy .felt b{display:block;margin:0}
+.studio .worktop{width:min(100%,50svh)}
+.stage.studio .monitor button{padding:0 4px}
+}
+@media(max-height:720px) and (max-width:760px){
+.project .stage{height:40svh}.copy .summary p{line-height:1.32}.copy .felt div{font-size:11px}
+.copy .tabs button{padding:3px 7px}.copy h3{line-height:1.3}.copy .tabs{gap:6px}
+.studio .worktop{width:46svh}.copy .felt b{font-size:12px}
+}
+@media(max-height:680px){.studio .worktop{max-width:66svh}}
+@media(min-width:761px) and (max-width:1050px){.copy .felt div{font-size:12px}.copy .tabs{gap:5px}.copy .tabs button{font-size:13px}}
+@media(max-width:359px){.sheet a b{font-size:13px}.sheet h3{font-size:16px}}
+@media(max-width:760px){.project .stage.lab .flow{display:flex;flex-direction:column;line-height:1.1;gap:1px}.lab .flow div{padding:4px 0}}
+@media(max-height:680px){.stage.studio .monitor video{max-height:none}}
+@media(min-width:761px){.stage.studio .night{max-height:100%}}
+.project:has(.large){overflow:visible}
+.pager{width:min(88vw,1140px);max-width:none;gap:0}
+.pager a{white-space:nowrap;line-height:44px}
+.pager a:nth-child(2){justify-self:center}
+.pager a:last-child{justify-self:end}
+@media(min-width:761px){
+.copy{justify-content:flex-start;padding-top:clamp(8px,5svh,64px)}
+.copy .tabs{margin-top:auto;padding-bottom:4svh}
+.copy .felt{max-height:32svh}
+}
+@media(max-width:760px){
+.pager{width:90vw}
+.project .stage.studio .night{width:100%}
+.project .caseview{height:100%;justify-content:center;gap:8px}
+.project .copy{min-height:0;flex:1;justify-content:center}
+.project .stage{flex:none}
+}
+@media(max-height:680px) and (min-width:761px){.copy{padding-top:0}.copy .tabs{padding-bottom:0}.copy .felt{max-height:none}}
+.project .stage.simulation{display:block;align-content:center}
+.project .stage.studio{justify-content:center}
+@media(max-width:760px){.project .caseview{padding-bottom:8px}.project .stage.simulation button{padding:4px 7px}.project .stage.simulation .track{margin:5px 0}.simulation .track i{padding:6px 0}}
+@media(max-height:720px) and (max-width:760px){.project .stage.simulation{line-height:1.3}.project .stage.simulation h3{margin:6px 0}}

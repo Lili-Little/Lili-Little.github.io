@@ -25,16 +25,16 @@ function render(){
  if(index>=0){
  const [key,name,type,desc,extra,hint,parts]=projects[index];
  document.querySelector('header').insertAdjacentHTML('beforeend',`<details class="catalog-menu"><summary>☰ Catalogue</summary>${sidebar()}</details>`);
- page.innerHTML=`<div class="project"><div class="${index===2?'spread':'caseview'}"><div><small>0${index+1} / 05　·　${type}</small><br><h2>${name}</h2>${['<h3>电子电路设计 AI Agent</h3>','<h3>智能视频剪辑平台</h3>','','<h3>遥控器与主控板设计</h3>','<h3>BL618 运动监测系统</h3>'][index]}<p>${desc}</p><p>${mode?hint:extra}</p><div class="tabs">${index===2?'<a href="#hummi">回桌面</a>':''}${button('项目简介','info',!mode)}${button(parts?'看实拍 ▶':index===0?'LDO 计算':index===1?'时间线模拟':'试一试 ↗','demo',mode)}</div></div><div class="stage"></div></div></div>
- <footer><a href="#work">← 作品目录</a><a href="#${projects[(index+4)%5][0]}">上一项</a><a href="#${projects[(index+1)%5][0]}">下一项 →</a></footer>`;
+ const subtitle=['电子电路设计 AI Agent','智能视频剪辑平台','桌面练唱伙伴','遥控器与主控板设计','BL618 运动监测系统'][index];
+ const tabs=parts?'':`<div class="tabs">${index===2?'<a href="#hummi">办公桌</a>':''}${button('项目简介','info',!mode&&(index!==2||!!tab))}${button(['LDO 计算','时间线模拟','试试分句'][index],'demo',mode)}</div>`;
+ page.innerHTML=`<div class="project"><div class="caseview"><div class="copy"><small>${index<3?groups[0][0]:groups[1][0]}　/　0${index+1}</small><h2>${name}</h2><h3>${subtitle}</h3><div class="summary"><p>${desc}</p><p>${mode&&!parts?hint:extra}</p></div>${tabs}</div><div class="stage"></div></div></div>
+ <footer class="pager"><a href="#work">← 作品目录</a><a href="#${projects[(index+4)%5][0]}">上一项</a><a href="#${projects[(index+1)%5][0]}">下一项 →</a></footer>`;
  document.querySelector('.catalog-menu').onclick=e=>{if(e.target.closest('a'))e.currentTarget.open=false};
  if(index===2&&!tab)desk();else stage();
  }else if(id==='about'){interview();
  }else if(id==='work'){
- const selected=groups.find(g=>g[1]===tab);
- const ids=selected?selected[2]:groups.flatMap(g=>g[2]);
- const filters=[['全部',''],...groups].map(([title,slug])=>`<a href="#work${slug?'/'+slug:''}" ${(selected?.[1]||'')===slug?'aria-current="page"':''}>${title}</a>`).join('');
- page.innerHTML=`<section class="gallery"><div class="gallery-title"><div><h2>Catalogue</h2>　作品目录</div><div class="filters">${filters}</div></div>${sky(ids)}</section><footer><a href="#home">← 封面</a><a href="#${projects[ids[0]][0]}">从第一项开始 →</a></footer>`;
+ page.innerHTML=portfolioFolders();
+ if(['ai','hardware'].includes(tab))page.querySelector('#folder-'+tab).classList.add('picked');
  }else if(id==='contact'){
  page.innerHTML='<section class="note">'+'<div><h2>Thank you !</h2>　联系我</div><p>李桐 · Li Tong</p><p><a href="mailto:litong5228@163.com">litong5228@163.com ↗</a></p><p><a href="https://github.com/Lili-Little">GitHub / Lili-Little ↗</a></p>'+'</section><footer><a href="#home">← 封面</a><a href="#work">作品目录 →</a></footer>';
  }else page.innerHTML=document.querySelector('#cover').innerHTML+'<footer>'+projects.map((_,i)=>link(i)).join('')+'</footer>';
@@ -42,12 +42,17 @@ function render(){
 }
 function stage(){
  const box=document.querySelector('.stage'),[key,name,,,,,parts]=projects[index];
+ box.classList.toggle("simulation",mode&&!parts);
  const options=labels=>labels.map((l,i)=>button(l,'pick'+i,i===choice)).join('');
+ if(parts){
+ box.classList.add('hardware');
+ box.innerHTML=`<video controls playsinline preload="metadata" poster="${key}.jpg" src="${key}.mp4" aria-label="${name}无声实拍"></video><small>实拍节选 · 无声</small><div class="plates">${parts.map(([file,label])=>`<button aria-label="放大${label}"><img src="${file}" alt="${label}">${label} ↗</button>`).join('')}</div>`;
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>openImage(b.querySelector('img')));
+ return;
+ }
  if(!mode){
  if(index!==2){gallery(box,options);return}
  box.innerHTML='<img src="hummi.png" alt="hummi 离线试用版">';
- }else if(parts){
- box.innerHTML=`<video controls playsinline preload="metadata" poster="${key}.jpg" src="${key}.mp4" aria-label="${name}无声实拍"></video><small>实拍节选 · 无声</small>`;
  }else if(index===0){
  const current=[50,150,300][choice];
  box.innerHTML=`<small>本地计算 · LDO 功耗估算</small><h3>5 V　→　3.3 V</h3>${options(['50 mA','150 mA','300 mA'])}<output>${Math.round(1.7*current)} mW</output><p>压差 1.7 V × 负载 ${current} mA</p><small>忽略静态电流，仅估算稳压器耗散功率。</small>`;
@@ -71,7 +76,7 @@ page.onclick=e=>{
  if(a==='swap')swap=!swap;
  stage();page.querySelector('[data-action="'+a+'"]')?.focus({preventScroll:true});
 };
-window.onhashchange=render;render();
+
 
 
 document.addEventListener('click',e=>{
@@ -106,3 +111,6 @@ function gallery(box,options){
  image.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();openImage(image)}};
  }
 }
+
+window.onhashchange=render;render();
+
