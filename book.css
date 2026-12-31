@@ -112,3 +112,27 @@ body:has(.gallery):before{background-size:cover}
 .gallery .index small{color:#615746}
 .gallery a:is(:hover,:focus-visible) .canvas{background:#fff9eb;outline:1px solid #786345}
 @media(max-width:760px){.gallery .index strong{font-size:3.65cqw}}
+body:has(.gallery){background:#f8f5e9;color:#422e27;--blue:#a23330}
+body:has(.gallery):before{background:linear-gradient(90deg,transparent 45%,#5436100d 49.7%,#48331b28 50%,#fff8 50.35%,transparent 54%),url(wash.png) center/cover;opacity:.5;filter:grayscale(1);mix-blend-mode:multiply}
+.gallery .index a{width:13.5%}
+.gallery .canvas,.gallery a:is(:hover,:focus-visible) .canvas{background:none;border:none;box-shadow:none;outline:none;padding:4% 0}
+.gallery .canvas:before{left:48%;width:4%;height:12%;top:-5%;transform:rotate(15deg)}
+.gallery .canvas:after{display:none}
+.gallery .canvas>svg{margin-bottom:8%}
+.gallery .index strong{font:bold 1.82cqw var(--pen)}
+.gallery .index small{font-size:1.08cqw}
+.girl{position:absolute;top:22%;left:82%;width:17%;z-index:3;text-align:center;transform:rotate(-6deg);transition:transform .35s}
+.girl svg{display:block}
+.girl b{font:bold 2.1cqw var(--pen);color:#91362c;display:inline-block;border-bottom:1.5px solid;border-radius:45%;padding:0 5px 3px}
+.girl:hover,.girl:focus-visible{transform:translateY(-6%) rotate(2deg)}
+.gallery .index a:is(:hover,:focus-visible) strong{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+@media(max-width:760px){
+.gallery .index a{width:26%}.gallery .index strong{font-size:3.65cqw}.gallery .index small{font-size:2.45cqw}
+.girl{top:19%;left:72%;width:28%}.girl b{font-size:4cqw}
+body:has(.gallery):before{background: url(wash.png) center/cover}
+}
+@media(prefers-reduced-motion:reduce){.girl{transition:none}}
+.gallery .canvas i{inset:0;left:50%;height:18%;width:1px;background:#674834;z-index:-1}
+.gallery .index a[href="#hummi"] i{height:25%;left:57%;transform:rotate(-23deg);transform-origin:bottom;left:38%}
+.gallery .index a[href="#livecut"] i{height:12%;transform:rotate(21deg);transform-origin:top}
+.gallery .index a[href="#boat"] i{height:23%;transform:rotate(-12deg);transform-origin:top}
