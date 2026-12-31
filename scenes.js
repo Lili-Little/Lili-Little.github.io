@@ -7,28 +7,38 @@ const talk=[
  '我想继续做硬件设计和嵌入式开发。谢谢您听我介绍，欢迎看看我的作品！'
 ];
 function applicant(){
-return `<svg viewBox="0 0 180 380" class="candidate" aria-hidden="true" style="stroke:#46342d;stroke-width:1.6">
-<ellipse cx="88" cy="369" rx="60" ry="7" fill="#44290929" stroke="none"/>
-<g class="stride"><path fill="#344153" d="M54 183l8 164 21 1 11-157z"/><path fill="#342e2a" d="M63 347l-12 14q-5 11 32 5v-18z"/></g>
-<g class="stride other"><path fill="#404e60" d="M86 186l12 163 20-2 7-164z"/><path fill="#342e2a" d="M98 348v18q40 5 30-6l-11-13z"/></g>
-<path fill="#fffaf0" d="M71 99h36l11 94H63z"/>
-<g fill="#43536a">${[0,1].map(i=>`<g class="sleeve" transform="${i?'translate(180 0) scale(-1 1)':''}"><g class="stride ${i?'other':''}"><path fill="#ffd5b1" d="M28 210l-3 20q2 14 7 1l5-5 3-16z"/><path d="M53 110q-16 5-18 42l-10 61 17 4 19-71z"/></g></g>`).join('')}
-<path d="M73 99l-26 13 8 55-7 46q24 4 42-12 24 17 42 12l-8-47 9-54-26-13-17 74z"/>
-<path d="M73 99l-14 18 9 4-8 6 30 46-16-69M107 99l14 18-9 4 7 6-29 46 16-69M59 187l16-3m30 0 16 3"/>
-<circle cx="89" cy="184" r="2" fill="#d6b16e"/></g>
-<path fill="#f6bf99" d="M78 80v21l12 13 12-13V80z"/>
-<path fill="#fffdf5" d="M78 97l-7 6 5 18 14-7 13 7 5-18-6-6-12 17z"/>
-<g fill="#43332d"><path class="hair" d="M52 40Q46 78 39 86q16 9 37 4h42q17 0 29-12-13-6-14-29z"/>
-<path fill="#ffd6b6" d="M55 43Q50 82 85 94q12 4 31-16l9-27-37-27z"/>
-<path d="M52 70C31-4 136-10 132 53q0 24-16 33l2-27q-18-12-23-28-8 19-38 27l5 23z"/>
-<path class="hair" d="M115 23q16 2 21 35 6 17 18 16-19 15-29-1M125 47q20 19 22 12"/>
-<path stroke="#96715a" stroke-width="1" d="M58 47Q65 21 88 19M104 23q9 16 17 19M118 30q8 8 10 20"/>
-<path d="M63 57q4-3 10-1m19-1q6-2 10 2M81 65l-2 6 3 1m-6 6q7 7 14 0"/>
-<ellipse cx="69" cy="64" rx="1.5" ry="3"/><ellipse cx="97" cy="64" rx="1.5" ry="3"/>
-<path stroke="#edaa92" stroke-width="4" d="M63 71h7m28 0h7"/><circle cx="118" cy="76" r="3" fill="#fff6d6"/></g></svg>`;
+ return `<svg viewBox="0 0 180 380" class="candidate" aria-hidden="true" style="stroke:${ink};stroke-width:3.4">
+ <g fill="${ink}"><path class="stride" d="M51 211l13 135q-37 22 17 18l10-149Z"/><path class="stride other" d="M91 211l9 150q46 6 19-15l8-140Z"/></g>
+ <path fill="${paper}" d="M73 89v29H58l30 65 23-67-11-3V88Z"/>
+ <path fill="${blue}" d="M68 107l-29 13-20 100 19 5 18-57-13 65 42-1 4-16 7 15 39-2-12-67 16 57 19-6-24-97-30-9-15 71Z"/>
+ <path d="M67 110l-11 18 11 2-7 9 29 39 26-40-8-6 11-4-14-21M64 196l12-2m30 0 11 1"/>
+ <circle cx="90" cy="192" r="3" fill="${gold}"/><path d="M23 222q-9 28 9 13l3-11m106-5q17 31 13-4" fill="${paper}"/>
+ <path class="hair" fill="${ink}" d="M37 43Q42 12 91 12q40-3 50 50 6 15 19 12-4 22-48 19L37 92 23 80Q39 65 37 43"/>
+ <path fill="${paper}" d="M46 55Q80 47 95 26q9 24 29 26c14-13 20 18 0 19-9 48-90 36-78-16Z"/>
+ <path d="M63 59v3m35-4v3M79 63l-5 8 6 1m-9 9q10 9 22-3"/>
+ <path stroke="${red}" stroke-width="5" d="M53 72l8-1m39-2 8-1M46 36l11-7"/>
+ </svg>`;
+}
+function drawing(interview){
+ return `<svg class="drawing" viewBox="0 0 900 480" preserveAspectRatio="none" aria-hidden="true" style="stroke:${ink};stroke-width:3.2">${interview?`
+ <path d="M18 12l184 3-3 200-179 4ZM104 15l2 202M20 112l180 1"/>
+ <circle fill="${gold}" stroke="none" cx="61" cy="61" r="23"/>
+ <path d="M142 54l10 6 12-8m-36 30 6 4 8-7M164 126q85-12 87 6t-22 8m-81 7q24 11 66 8"/>
+ <path fill="${paper}" d="M0 398q483-7 900 0v82H0"/>
+ <path fill="${gold}" d="M435 416l116 6-18 45-116-5Z"/><path d="M450 432l61 4m-63 7 30 3"/>
+ <path fill="${ink}" d="M0 480q1-59 81-75l5-19C9 337 50 255 100 263l-9-15 28 16 17-17-4 16c83-5 89 101 19 122l4 21q70 5 94 74Z"/>
+ <path d="M57 422l56 25 58-27" stroke="${paper}"/>`:`
+ <path d="M0 202Q466 191 900 204M8 456l883 3"/>
+ <path d="M83 292L39 127l99-61m-41 229L53 134l90-59"/>
+ <path fill="${red}" d="M34 310q31-44 105-17l6 16ZM115 91q36-87 100-25l39 26-101 47Z"/>
+ <path d="M172 148l-2 19m36-29 8 18m20-32 13 11"/>
+ <path fill="${blue}" d="M91 372l108-22 39 43-113 19Z"/><path fill="${paper}" d="M120 350l109-9 17 35-109 12Z"/>
+ <path fill="${gold}" d="M717 243l79 3-4 83-67-4Z"/><path d="M797 260q56-2 0 45m-60-73q-21-20 0-43m29 42q-14-14 2-28"/>
+ <path d="M674 371l100-24 57 50-103 29Z M704 380l56-13m-39 23 38-10"/>
+ <path fill="${paper}" d="M293 387l321-4 45 56-391 4Z"/><path d="M300 405l305-3m-287-13-8 28m36-26-4 28m35-30-2 30m34-29 1 29m34-29v29m36-30 3 28m32-28 5 29m31-29 5 29m25-29 9 29m-184 11h102"/>`}</svg>`;
 }
 function interview(){
- page.innerHTML=`<section class="interview"><div class="room"><div class="walk">${applicant()}</div></div><div class="speech"><small>About me · 李桐</small><p aria-live="polite"></p><div class="row"><button id="back">← 上一句</button><small id="count"></small><button id="advance" class="active"></button></div></div></section><footer><a href="#work">← 作品目录</a><a href="#contact">联系我 ↗</a></footer>`;
+ page.innerHTML=`<section class="interview"><div class="room">${drawing(true)}<div class="walk">${applicant()}</div></div><div class="speech"><small>About me · 李桐</small><p aria-live="polite"></p><div class="row"><button id="back">← 上一句</button><small id="count"></small><button id="advance" class="active"></button></div></div></section><footer><a href="#work">← 作品目录</a><a href="#contact">联系我 ↗</a></footer>`;
  let n=0;
  const box=page.querySelector('.speech'),prev=box.querySelector('#back'),next=box.querySelector('#advance');
  function say(){
@@ -44,7 +54,7 @@ function interview(){
 function desk(){
  const room=page.querySelector('.spread');
  room.classList.add('studio');
- room.innerHTML=`<div class="desk"><div class="invite"><b>hummi</b>　来跟我一起唱歌吧！<button class="active" id="yes">好啊～</button></div><svg class="singer" viewBox="0 0 180 153" aria-hidden="true">${study(2,2,0,176,151)}${melody}</svg></div><div class="row"><strong>hummi</strong><a href="#hummi/info">项目简介 ↗</a><a href="#hummi/demo">试试分句 ↗</a></div>`;
+ room.innerHTML=`<div class="desk">${drawing(false)}<div class="invite"><b>hummi</b>　来跟我一起唱歌吧！<button class="active" id="yes">好啊～</button></div><svg class="singer" viewBox="0 0 180 153" aria-hidden="true">${kitten()}</svg></div><div class="row"><strong>hummi</strong><a href="#hummi/info">项目简介 ↗</a><a href="#hummi/demo">试试分句 ↗</a></div>`;
  room.querySelector('#yes').onclick=()=>{
  const scene=room.querySelector('.desk');
  scene.innerHTML='<video controls playsinline aria-label="hummi 分句练唱预录演示" src="practice.mp4"></video><button class="closeMovie" aria-label="回到桌面">×</button>';

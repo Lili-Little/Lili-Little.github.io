@@ -70,7 +70,6 @@ header:has(.mobile-index) nav{order:2}
 
 @media(min-width:961px) and (max-width:1150px){.group a{font-size:14px;gap:6px}.project{font-size:14px}.tabs button{padding:6px 9px}}
 body:has(.gallery){background:linear-gradient(#b5ddf5 0%,#d3ecf9 44%,#fffdf3 98%);min-height:100svh;isolation:isolate}
-body:has(.gallery):before{content:"";position:fixed;inset:0;z-index:-1;background:url("wash.png") center/cover no-repeat;pointer-events:none}
 .gallery{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:76svh}
 .gallery-title{display:flex;width:100%;align-items:center;justify-content:space-between}
 .gallery .filters{margin:0}
@@ -105,7 +104,6 @@ body:has(.gallery):before{background-size:cover}
 @media(max-width:760px){.gallery .index small{font-size:2.43cqw;letter-spacing:-.3px}.gallery .index strong{font-size:3.84cqw}}
 
 .gallery .wire{z-index:2;pointer-events:none}
-.gallery .canvas{background:linear-gradient(105deg,#fffcf7b0,#f8efd599),url(wash.png) left bottom/320% auto;border:1px solid #998b7655;border-radius:1px;box-shadow:1px 2px 2px #47341e29,4px 12px 16px #413b3129}
 .canvas i{border:0}
 .gallery .canvas:before,.gallery .canvas:after{background:linear-gradient(#0000 46%,#645746 47% 51%,#0000 54%),linear-gradient(90deg,#a37548,#f2d8ab 32%,#c89563 76%,#986f46);border:1px solid #81654885;box-shadow:1px 2px 3px #41281144;width:4%}
 .gallery .index strong{font:italic 1.87cqw Georgia,KaiTi,serif}
@@ -113,7 +111,6 @@ body:has(.gallery):before{background-size:cover}
 .gallery a:is(:hover,:focus-visible) .canvas{background:#fff9eb;outline:1px solid #786345}
 @media(max-width:760px){.gallery .index strong{font-size:3.65cqw}}
 body:has(.gallery){background:#f8f5e9;color:#422e27;--blue:#a23330}
-body:has(.gallery):before{background:linear-gradient(90deg,transparent 45%,#5436100d 49.7%,#48331b28 50%,#fff8 50.35%,transparent 54%),url(wash.png) center/cover;opacity:.5;filter:grayscale(1);mix-blend-mode:multiply}
 .gallery .index a{width:13.5%}
 .gallery .canvas,.gallery a:is(:hover,:focus-visible) .canvas{background:none;border:none;box-shadow:none;outline:none;padding:4% 0}
 .gallery .canvas:before{left:48%;width:4%;height:12%;top:-5%;transform:rotate(15deg)}
@@ -129,7 +126,6 @@ body:has(.gallery):before{background:linear-gradient(90deg,transparent 45%,#5436
 @media(max-width:760px){
 .gallery .index a{width:26%}.gallery .index strong{font-size:3.65cqw}.gallery .index small{font-size:2.45cqw}
 .girl{top:19%;left:72%;width:28%}.girl b{font-size:4cqw}
-body:has(.gallery):before{background: url(wash.png) center/cover}
 }
 @media(prefers-reduced-motion:reduce){.girl{transition:none}}
 
@@ -154,7 +150,7 @@ body:has(.gallery):before{background: url(wash.png) center/cover}
 .gallery .girl:hover{transform:translateY(-3%)}
 .gallery .index a:hover .print{text-decoration:underline}
 .project .spread.studio{display:flex;flex-direction:column;justify-content:center;gap:12px;align-items:stretch}
-.desk,.room{position:relative;overflow:hidden;isolation:isolate;border-radius:6px;background:center/cover url(desk.png)}
+.desk,.room{position:relative;overflow:hidden;isolation:isolate;border-radius:6px;background:#fffdf6}
 .desk{width:100%;aspect-ratio:16/9;max-height:62svh}
 .invite,.speech{background:#fffcf2f7;color:#402d20;box-shadow:2px 5px 18px #61371129;border:1px solid #7e6953}
 .invite{position:absolute;top:12%;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:22px;white-space:nowrap}
@@ -164,10 +160,8 @@ body:has(.gallery):before{background: url(wash.png) center/cover}
 .desk video{max-height:none;height:100%;background:#151515}
 .closeMovie{position:absolute;top:8px;right:8px;background:#fffcf2;color:#342e25;font-size:20px}
 .interview{position:relative;min-height:76svh;align-content:stretch}
-.room{background-image:url(office.png);background-size:100% 100%}
 .walk{position:absolute;left:27%;top:6%;height:134%;animation:approach 2.4s ease-in-out both;transform-origin:50% 40%}
 .walk svg{height:100%;width:auto;animation:pace .4s ease-in-out 6}
-.room:after{content:"";position:absolute;inset:0;background:inherit;clip-path:polygon(0 52%,15% 52%,19% 83%,100% 83%,100% 100%,0 100%)}
 .hair,.stride{transform-box:fill-box;transform-origin:top center}
 .hair{animation:wind 2.6s ease-in-out infinite}
 .walk .stride{animation:step .8s ease-in-out 3}
@@ -206,3 +200,24 @@ body:has(.gallery):before{background: url(wash.png) center/cover}
 .singer{width:60%;left:20%}
 .gallery .index a:not([href="#hummi"]) .canvas>svg{width:110%;margin-left:-5%}
 }
+body,body:has(.gallery){background:#fffdf6;color:#292721;--blue:#305ea0}
+.drawing{width:100%;height:100%;position:absolute;inset:0}
+.walk{z-index:1}
+.room .drawing{z-index:2;pointer-events:none}
+.gallery .canvas:before,.gallery .canvas:after{display:none!important}
+.gallery .index .canvas,.singer{filter:none;box-shadow:none}
+.gallery .index .canvas{background:none;border:0}
+.print,.print.cue{stroke:none}
+.gallery .index a:hover .canvas{outline:none;background:none}
+.invite,.speech{background:#fffdf6;border:2px solid #292721;box-shadow:none;color:#292721;border-radius:27px 19px 24px 16px}
+.invite:after{background:#fffdf6;border-color:#292721;border-width:0 2px 2px 0}
+.invite button,.speech .active{background:#305ea0;border:1px solid #292721}
+.speech p,.invite{font-family:KaiTi,serif}
+.invite{font-size:20px}
+.singer{bottom:21%;width:31%;left:34.5%}
+@media(max-width:760px){.invite{font-size:15px}.singer{width:53%;left:23.5%}}
+@media(prefers-reduced-motion:no-preference){.singer{animation:sway 3s ease-in-out infinite}}
+@media(min-width:761px){.walk{left:25%}}
+@media(min-width:761px) and (max-aspect-ratio:4/3){.walk{height:105%;top:16%;left:19%}}
+@media(max-width:760px){.walk{left:31%}}
+@media(max-height:680px){.room .drawing,.desk .drawing{max-height:none}}
