@@ -32,10 +32,7 @@ function render(){
  const selected=groups.find(g=>g[1]===tab);
  const ids=selected?selected[2]:groups.flatMap(g=>g[2]);
  const filters=[['全部',''],...groups].map(([title,slug])=>`<a href="#work${slug?'/'+slug:''}" ${(selected?.[1]||'')===slug?'aria-current="page"':''}>${title}</a>`).join('');
- page.innerHTML=`<section><div><h2>Catalogue</h2>　作品目录</div><div class="filters">${filters}</div><div class="index">${ids.map(i=>{
- const [key,name,type]=projects[i];
- return `<a href="#${key}"><img src="${key}.${i<3?'png':'jpg'}" alt=""><strong>0${i+1}　${name}</strong> <small>${type}</small></a>`;
- }).join('')}</div></section><footer><a href="#home">← 封面</a><a href="#${projects[ids[0]][0]}">从第一项开始 →</a></footer>`;
+ page.innerHTML=`<section class="gallery"><div class="gallery-title"><div><h2>Catalogue</h2>　作品目录</div><div class="filters">${filters}</div></div>${sky(ids)}</section><footer><a href="#home">← 封面</a><a href="#${projects[ids[0]][0]}">从第一项开始 →</a></footer>`;
  }else if(id==='about'||id==='contact'){
  page.innerHTML='<section class="note">'+(id==='about'?'<div><h2>About me</h2>　关于我</div><p>我是李桐，本科就读于广东工业大学自动化专业，目前在广东工业大学攻读控制科学与工程硕士学位。</p><p>我用 Altium Designer 画过电机驱动板、遥控器和主控板。最近也在做 AI 应用，灵感来自查芯片手册、剪演唱会视频和练歌时遇到的问题。</p>':'<div><h2>Thank you !</h2>　联系我</div><p>李桐 · Li Tong</p><p><a href="mailto:litong5228@163.com">litong5228@163.com ↗</a></p><p><a href="https://github.com/Lili-Little">GitHub / Lili-Little ↗</a></p>')+'</section><footer><a href="#home">← 封面</a><a href="#work">作品目录 →</a></footer>';
  }else page.innerHTML=document.querySelector('#cover').innerHTML+'<footer>'+projects.map((_,i)=>link(i)).join('')+'</footer>';
